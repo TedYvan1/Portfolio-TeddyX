@@ -2,7 +2,7 @@
 
 ## Project overview
 
-Portfolio v2 of Ted Yvan Kamanan (networks, cybersecurity, software engineering student). Next.js 16 (App Router, Cache Components) + Supabase (Postgres, Auth, Storage), bilingual FR/EN, with an online admin. Design direction: « Graphe réseau vivant » — dark, sharp corners (one 4px radius), IBM Plex Sans + Mono, each content type has its own colour AND shape (project = square, skill = dot, journey = diamond, contact = ring). No gradients, glows, glass or scroll fade-ins; the home graph is the one animated element.
+Portfolio v2 of Ted Yvan Kamanan (networks, cybersecurity, software engineering student). Next.js 16 (App Router, Cache Components) + Supabase (Postgres, Auth, Storage), bilingual FR/EN, with an online admin. Design direction: « Signal » — Swiss, slightly brutalist: white background (dark theme on demand), black ink, one electric-blue accent (#1F3BFF); Archivo 900 in giant uppercase for titles, Archivo for body, IBM Plex Mono for details; 2px black rules, no radius, no shadows or gradients. Motion: a once-per-session terminal splash (`splash.tsx`), the hero name rising word by word, a CSS 3D cube of six fields (`cube.tsx`), a black marquee of the stack, project rows that turn blue on hover, count-up figures and decoding labels (`motion-text.tsx`), a three.js network sphere beside the contact form (`network-scene.tsx`), and sections that straighten as they scroll in (`.depth-in`). Everything respects reduced motion. Pages: home, `/projects`, `/projects/[slug]`, `/labs`, `/labs/[slug]`, `/parcours`.
 
 The v1 (Vite + Express + tRPC + Drizzle) lives on `main` until the v2 cut-over; this branch (`v2`) contains only the new app.
 

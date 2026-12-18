@@ -14,7 +14,7 @@ async function currentYear() {
   return new Date().getFullYear();
 }
 
-/** Quatrième de couverture : « Fin », l'éditeur, les liens. */
+/** Pied de page : identité, liens, retour en haut, sur un filet noir. */
 export async function SiteFooter({ locale, dict, profile }: { locale: Locale; dict: Dictionary; profile: Profile }) {
   const year = await currentYear();
   const links = [
@@ -25,28 +25,24 @@ export async function SiteFooter({ locale, dict, profile }: { locale: Locale; di
   ].filter((link): link is { label: string; href: string } => Boolean(link.href));
 
   return (
-    <footer className="mt-28 border-t-[3px] border-ink bg-panel">
-      <div className="container-site grid gap-8 py-10 md:grid-cols-[1.3fr_1fr_auto] md:items-center">
-        <div className="flex items-center gap-4">
-          <LogoMark size={56} />
-          <div>
-            <p className="display text-3xl">{dict.comic.end}.</p>
-            <p className="text-[15px] text-muted">{pick(profile.role, locale)} · {profile.location}</p>
-          </div>
-        </div>
-        <ul className="flex flex-wrap gap-2">
+    <footer className="mt-32 border-t-2 border-ink">
+      <div className="container-site mono grid gap-6 py-8 text-[12.5px] uppercase md:grid-cols-[1fr_auto_auto] md:items-center md:gap-10">
+        <Link href={`/${locale}`} className="flex items-center gap-4 normal-case">
+          <LogoMark size={22} />
+          <span className="mono text-[12.5px] text-muted uppercase">{pick(profile.role, locale)} · {profile.location}</span>
+        </Link>
+        <ul className="flex flex-wrap gap-x-6">
           {links.map(link => (
             <li key={link.label}>
-              <a href={link.href} data-sfx className="chip min-h-11 px-3.5 text-sm shadow-[2px_2px_0_var(--shadow)]" {...(link.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
-                {link.label}
+              <a href={link.href} className="inline-flex min-h-11 items-center hover:text-accent" {...(link.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
+                {link.label} ↗
               </a>
             </li>
           ))}
         </ul>
-        <div className="flex flex-col gap-1 text-sm text-muted md:items-end">
-          <a href="#top" className="link-underline inline-flex min-h-11 items-center font-bold text-foreground">↑ {dict.footer.top}</a>
-          <p>© {year} {dict.comic.publisher}. {dict.footer.rights}</p>
-          <Link href={`/${locale}`} className="sr-only">{profile.display_name}</Link>
+        <div className="flex flex-col gap-1 md:items-end">
+          <a href="#top" className="inline-flex min-h-11 items-center hover:text-accent">↑ {dict.footer.top}</a>
+          <p className="text-muted">© {year} {profile.display_name}</p>
         </div>
       </div>
     </footer>

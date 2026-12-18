@@ -3,7 +3,8 @@
     "title": "Ted Yvan Kamanan — Networks, security and software engineering",
     "description": "Networks, cybersecurity and software engineering student based in Abidjan. Secure web and mobile apps, looking for an internship.",
     "projectsTitle": "Projects",
-    "labsTitle": "Networking & security labs"
+    "labsTitle": "Networking & security labs",
+    "journeyTitle": "Journey"
   },
   "nav": {
     "home": "Home",
@@ -141,52 +142,41 @@
     "toLight": "Switch to light theme",
     "toDark": "Switch to dark theme"
   },
-  "comic": {
-    "issue": "Episode 1",
-    "place": "Abidjan, present day…",
-    "meanwhile": "Meanwhile, between Abidjan and Bouaké…",
-    "next": "To be continued",
-    "contents": "In this issue",
-    "chapter": "Chapter",
-    "end": "End of episode",
-    "publisher": "Ted Yvan Comics",
-    "sfx": [
-      "CLICK!",
-      "TAP!",
-      "ZIP!",
-      "POP!",
-      "WHAM!"
-    ],
-    "night": "Night edition",
-    "day": "Day edition",
-    "issueShort": "No.",
-    "with": "Starring",
-    "soon": "Coming soon to a newsstand near you…",
-    "oops": "OOPS!",
-    "cta": "Write to him",
-    "bzzt": "BZZT!",
-    "lab": "The lab",
-    "hello": "Hi! I’m",
-    "chapterSfx": {
-      "projects": "BAM!",
-      "skills": "POW!",
-      "journey": "VROOM!",
-      "about": "HEY!",
-      "contact": "RING!",
-      "fly": "ZOOOM!",
-      "scroll": "Scroll, the story moves on →"
-    },
-    "deck": {
-      "all": "All",
-      "hint": "Pick a family and the cards get dealt. Hover them to make them shine.",
-      "cards": "cards",
-      "rarity": [
-        "Common",
-        "Rare",
-        "Legendary"
+  "ui": {
+    "traceroute": "traceroute ted",
+    "hops": "hops",
+    "you": "your team?",
+    "scene": "3D network: each dot is a node, the blue path traces my journey to your team.",
+    "more": "Go further",
+    "journeyText": "Education, certifications, languages and how I work.",
+    "labsText": "Lab write-ups: topologies, configurations, vulnerabilities tested and fixed.",
+    "stack": "Stack",
+    "soon": "Coming soon",
+    "featured": "Featured projects",
+    "levels": "Level",
+    "open": "Open",
+    "available": "Available",
+    "splash": {
+      "command": "ssh visitor@ted-kamanan.dev",
+      "steps": [
+        "resolving host",
+        "TLS handshake",
+        "authenticating"
       ],
-      "families": "Skill families",
-      "swipe": "Swipe to see all {n} cards"
-    }
+      "loading": "loading",
+      "skip": "Esc or click to skip"
+    },
+    "marquee": "Stack",
+    "cube": [
+      "Network",
+      "Security",
+      "Web",
+      "Mobile",
+      "API",
+      "Linux"
+    ],
+    "cubeCaption": "↻ six fields, one profile",
+    "journeyAll": "Full journey",
+    "reach": "The network leads to you."
   }
 }

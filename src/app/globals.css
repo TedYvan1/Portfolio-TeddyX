@@ -1,201 +1,268 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
-   Direction « Album de BD ».
-   Le portfolio se lit comme une bande dessinée : planche d'accueil, chapitres,
-   couvertures d'album, bulles et récitatifs. Encrage épais, trame de points,
-   trois couleurs franches (jaune, rouge, bleu). Chaque clic produit une onomatopée.
-   Deux éditions : jour (papier journal) et nuit (encre crème sur bleu nuit).
+   Direction « Signal ».
+   Suisse, un peu brutaliste : fond blanc, encre noire, un seul accent bleu électrique.
+   Titres Archivo très gras en capitales, détails en IBM Plex Mono.
+   Filets noirs francs, aucun arrondi, aucune ombre ni dégradé.
+   Thème clair par défaut ; thème sombre (encre sur noir) au choix du visiteur.
    ───────────────────────────────────────────────────────────── */
 :root {
-  --page: #f6eedb;
-  --panel: #fffaf0;
-  --ink: #141210;
-  --ink-2: #4b453d;
-  --shadow: #141210;
-  --dot: rgb(20 18 16 / 0.16);
-  --yellow: #ffd23f;
-  --red: #c8282c; /* 5.3:1 sur le papier, 5.5:1 sous du texte blanc */
-  --blue: #2d5bd7;
-  --on-color: #141210;
-  --on-blue: #fff;
-  --on-red: #fff;
-  --line: rgb(20 18 16 / 0.18);
-  --danger: #c1121f;
+  --page: #ffffff;
+  --panel: #ffffff;
+  --ink: #0a0a0a;
+  --ink-2: #444444;   /* 9.7:1 */
+  --ink-3: #595959;   /* 7:1 */
+  --line: #0a0a0a;
+  --line-strong: #0a0a0a;
+  --line-soft: #d6d6d1; /* grilles décoratives, réseau 3D */
+  --accent: #1f3bff;  /* 6.6:1 sur blanc et sous du texte blanc */
+  --on-accent: #ffffff;
+  --ok: #12804a;
+  --danger: #c4161c;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --radius: 3px;
+  --radius: 0px;
+  --font-body: var(--font-display); /* le texte courant est aussi en Archivo */
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --page: #10131d;
-  --panel: #1a1f2e;
-  --ink: #f3ead6;
-  --ink-2: #b9b0a0;
-  --shadow: #000;
-  --dot: rgb(243 234 214 / 0.09);
-  --yellow: #ffd23f;
-  --red: #ff5a5f;
-  --blue: #6f8fff;
-  --line: rgb(243 234 214 / 0.16);
-  --danger: #ff7a70;
-  --on-blue: #141210;
-  --on-red: #141210;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --page: #10131d;
-    --panel: #1a1f2e;
-    --ink: #f3ead6;
-    --ink-2: #b9b0a0;
-    --shadow: #000;
-    --dot: rgb(243 234 214 / 0.09);
-    --yellow: #ffd23f;
-    --red: #ff5a5f;
-    --blue: #6f8fff;
-    --line: rgb(243 234 214 / 0.16);
-    --danger: #ff7a70;
-  --on-blue: #141210;
-  --on-red: #141210;
-  }
+  --page: #0a0a0a;
+  --panel: #0a0a0a;
+  --ink: #f2f2f2;
+  --ink-2: #b5b5b5;
+  --ink-3: #a3a3a3;
+  --line: #f2f2f2;
+  --line-strong: #f2f2f2;
+  --line-soft: #343434;
+  --accent: #6b80ff;  /* 5.6:1 sur noir */
+  --on-accent: #0a0a0a;
+  --ok: #4fd08a;
+  --danger: #ff6b6b;
 }
 
 @theme inline {
-  /* Noms historiques gardés pour l'admin */
+  /* Noms gardés pour l'admin et les composants existants */
   --color-background: var(--page);
   --color-surface: var(--panel);
   --color-surface-2: var(--page);
   --color-foreground: var(--ink);
   --color-muted: var(--ink-2);
+  --color-subtle: var(--ink-3);
   --color-border: var(--line);
-  --color-accent: var(--blue);
-  --color-accent-foreground: #fff;
-  --color-project: var(--blue);
-  --color-skill: var(--blue);
-  --color-journey: var(--red);
-  --color-contact: var(--red);
+  --color-border-strong: var(--line-strong);
+  --color-border-soft: var(--line-soft);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--on-accent);
+  --color-ok: var(--ok);
   --color-danger: var(--danger);
   --color-ink: var(--ink);
   --color-panel: var(--panel);
   --color-page: var(--page);
-  --color-yellow: var(--yellow);
-  --color-red: var(--red);
-  --color-blue: var(--blue);
-  --font-sans: var(--font-body);
-  --font-mono: var(--font-body);
-  --font-display: var(--font-display);
+  /* Utilisées par le formulaire de contact et l'admin */
+  --color-skill: var(--accent);
+  --color-contact: var(--accent);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, monospace;
+  --font-display: var(--font-display), var(--font-body), sans-serif;
 }
 
 @layer base {
-  html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 96px; /* l'en-tête collant ne masque jamais la cible ni le focus */ }
-  body {
-    background-color: var(--page);
-    /* Trame de points très légère sur tout le papier */
-    background-image: radial-gradient(var(--dot) 1px, transparent 1.3px);
-    background-size: 9px 9px;
-    color: var(--ink); font-size: 17px; line-height: 1.55; overflow-x: clip;
-  }
-  ::selection { background: var(--yellow); color: var(--on-color); }
-  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 84px; /* l'en-tête collant ne masque jamais la cible ni le focus */ }
+  body { background: var(--page); color: var(--ink); font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif; font-size: 17px; line-height: 1.55; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display), sans-serif; font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   a, button, [role="button"], summary { cursor: pointer; }
 }
 
 @layer components {
-  .container-site { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2.5rem); }
+  .container-site { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
 
-  /* Titres et onomatopées : lettrage Bangers, contour d'encre et ombre portée */
-  .display { font-family: var(--font-display), sans-serif; font-weight: 400; letter-spacing: 0.02em; line-height: 0.95; }
-  .pop-title { font-family: var(--font-display), sans-serif; letter-spacing: 0.025em; line-height: 0.92; color: var(--yellow); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; text-shadow: 4px 4px 0 var(--shadow); }
+  /* Typographie : titres en capitales serrées, détails en mono */
+  .display { font-family: var(--font-display), sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: -0.05em; word-spacing: 0.12em; line-height: 0.9; }
+  .pop-title { font-family: var(--font-display), sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: -0.055em; word-spacing: 0.14em; line-height: 0.86; color: var(--ink); }
+  .mono { font-family: var(--font-code), ui-monospace, monospace; }
+  .eyebrow { font-family: var(--font-code), ui-monospace, monospace; font-size: 13px; font-weight: 500; text-transform: uppercase; color: var(--ink); }
+  .tag { font-family: var(--font-code), ui-monospace, monospace; font-size: 12.5px; text-transform: uppercase; color: var(--ink-2); }
 
-  /* Case de BD */
-  .panel { position: relative; background: var(--panel); border: 3px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--shadow); }
-  .dots { background-image: radial-gradient(var(--dot) 1.4px, transparent 1.7px); background-size: 8px 8px; }
-  .dots-strong { background-image: radial-gradient(rgb(20 18 16 / 0.22) 1.8px, transparent 2.1px); background-size: 9px 9px; }
+  /* Surfaces : un cadre noir, rien d'autre */
+  .panel { position: relative; background: var(--panel); border: 2px solid var(--line); }
+  .rule { border-top: 2px solid var(--line); }
 
-  /* Récitatif : l'encadré jaune en haut des cases */
-  .caption { display: inline-block; background: var(--yellow); color: var(--on-color); border: 2.5px solid var(--ink); padding: 4px 10px 3px; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: 3px 3px 0 var(--shadow); }
-  .eyebrow { font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
-  .tag { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+  /* Statut (Livré / En cours) et disponibilité */
+  .status { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-code), ui-monospace, monospace; font-size: 12px; text-transform: uppercase; padding: 4px 8px; border: 2px solid currentColor; }
+  .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
 
-  /* Bulle de dialogue, avec sa queue (deux triangles : encre puis papier) */
-  .bubble { position: relative; background: var(--panel); color: var(--ink); border: 3px solid var(--ink); border-radius: 26px; padding: 16px 20px; }
-  .bubble::before, .bubble::after { content: ""; position: absolute; left: var(--tail, 42px); width: 0; height: 0; border-style: solid; }
-  .bubble::before { bottom: -22px; border-width: 22px 14px 0 0; border-color: var(--ink) transparent transparent transparent; }
-  .bubble::after { bottom: -15px; left: calc(var(--tail, 42px) + 3.5px); border-width: 15px 9px 0 0; border-color: var(--panel) transparent transparent transparent; }
+  /* Boutons : des blocs, en capitales mono */
+  /* Boutons : un aplat qui balaie le bouton de gauche à droite au survol (::before) */
+  .btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 3rem; padding: 0 22px; border: 2px solid var(--ink); font-family: var(--font-code), ui-monospace, monospace; font-weight: 500; font-size: 14px; text-transform: uppercase; transition: color 0.35s var(--ease-out), border-color 0.35s var(--ease-out); }
+  .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--wipe, var(--ink)); transform: scaleX(0); transform-origin: right; transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1); }
+  .btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); transform-origin: left; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); --wipe: var(--ink); }
+  .btn-primary:hover { border-color: var(--ink); color: var(--page); }
+  .btn-secondary { color: var(--ink); --wipe: var(--ink); }
+  .btn-secondary:hover { color: var(--page); }
+  .btn-ink { background: var(--ink); color: var(--page); --wipe: var(--accent); }
+  .btn-ink:hover { border-color: var(--accent); color: var(--on-accent); }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .link-underline { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--accent); text-underline-offset: 5px; transition: color 150ms; }
+  .link-underline:hover { color: var(--accent); }
 
-  /* Étoile d'action (badges, statuts) */
-  .burst { display: inline-grid; place-items: center; text-align: center; background: var(--yellow); color: var(--on-color); clip-path: polygon(50% 0%, 61% 18%, 82% 7%, 79% 30%, 100% 33%, 85% 50%, 100% 67%, 79% 70%, 82% 93%, 61% 82%, 50% 100%, 39% 82%, 18% 93%, 21% 70%, 0% 67%, 15% 50%, 0% 33%, 21% 30%, 18% 7%, 39% 18%); }
-
-  /* Boutons : une case jaune qui s'enfonce */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 3rem; padding: 0 20px; border: 3px solid var(--ink); border-radius: var(--radius); font-family: var(--font-display), sans-serif; font-size: 21px; letter-spacing: 0.05em; transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out); }
-  .btn-primary { background: var(--yellow); color: var(--on-color); box-shadow: 4px 4px 0 var(--shadow); }
-  .btn-secondary { background: var(--panel); color: var(--ink); box-shadow: 4px 4px 0 var(--shadow); }
-  .btn:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 6px 6px 0 var(--shadow); }
-  .btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
-  .link-underline { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--yellow); text-underline-offset: 3px; transition: text-decoration-color 150ms; }
-  .link-underline:hover { text-decoration-color: var(--red); }
-
-  .chip { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 13px; font-weight: 700; padding: 2px 9px; border: 2px solid var(--ink); border-radius: 999px; background: var(--panel); }
+  .chip { display: inline-flex; align-items: center; gap: 0.4rem; font-family: var(--font-code), ui-monospace, monospace; font-size: 12.5px; text-transform: uppercase; padding: 4px 10px; border: 2px solid var(--ink); }
 
   /* Champs de formulaire */
-  .field { display: grid; gap: 0.35rem; }
-  .field label { font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
-  .field input:not([type="checkbox"]), .field textarea, .field select { width: 100%; border: 3px solid var(--ink); background: var(--page); color: var(--ink); border-radius: var(--radius); padding: 0.7rem 0.9rem; font-size: 1rem; outline: none; transition: box-shadow 0.12s; }
-  .field input::placeholder, .field textarea::placeholder { color: var(--ink-2); opacity: 0.85; }
-  .field input:focus, .field textarea:focus, .field select:focus { box-shadow: 4px 4px 0 var(--blue); }
+  .field { display: grid; gap: 0.4rem; }
+  .field label { font-family: var(--font-code), ui-monospace, monospace; font-size: 13px; text-transform: uppercase; color: var(--ink); }
+  .field input:not([type="checkbox"]), .field textarea, .field select { width: 100%; border: 2px solid var(--ink); background: var(--panel); color: var(--ink); border-radius: 0; padding: 0.8rem 0.9rem; font-size: 1rem; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+  .field input::placeholder, .field textarea::placeholder { color: var(--ink-3); }
+  .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); box-shadow: 4px 4px 0 var(--accent); }
   .field textarea { resize: vertical; line-height: 1.6; }
   .field [aria-invalid="true"] { border-color: var(--danger); }
-  .field .error { font-size: 0.875rem; font-weight: 700; color: var(--danger); }
+  .field .error { font-size: 0.875rem; font-weight: 500; color: var(--danger); }
 
-  .rise { animation: rise 0.6s var(--ease-out) both; }
+  /* Bloc terminal (splash, labs vides, 404) */
+  .terminal { font-family: var(--font-code), ui-monospace, monospace; font-size: 13.5px; line-height: 1.9; background: var(--panel); border: 2px solid var(--line); }
+  .terminal-bar { display: flex; justify-content: space-between; gap: 1rem; padding: 10px 16px; border-bottom: 2px solid var(--line); background: var(--ink); color: var(--page); text-transform: uppercase; font-size: 12px; }
+
+  /* Ligne de projet : passe en bleu au survol */
+  /* Ligne de projet : un aplat bleu la balaie au survol, le titre glisse */
+  .prow { position: relative; isolation: isolate; transition: color 0.3s var(--ease-out); }
+  .prow::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: scaleY(0); transform-origin: bottom; transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1); }
+  .prow:hover::before, .prow:focus-visible::before { transform: scaleY(1); transform-origin: top; }
+  .prow:hover, .prow:focus-visible { color: var(--on-accent); }
+  .prow:hover .prow-soft, .prow:focus-visible .prow-soft { color: var(--on-accent); }
+  .prow-title { transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+  .prow:hover .prow-title { transform: translateX(14px); }
+
+  /* Case de la grille de stack : passe en bleu au survol */
+  .cell { transition: background-color 0.25s, color 0.25s; }
+  .cell:hover { background: var(--accent); color: var(--on-accent); }
+  .cell:hover .cell-label { color: var(--on-accent); }
+
+  .rise { animation: rise 0.5s var(--ease-out) both; }
 }
 
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* Cube 3D du héros : six faces, six domaines */
+.cube-scene { perspective: 760px; }
+.cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: cube-spin 16s linear infinite; }
+.cube-scene:hover .cube { animation-duration: 5s; }
+.cube-face { position: absolute; inset: 0; display: grid; place-items: center; border: 2px solid var(--ink); background: var(--page); color: var(--ink); font-family: var(--font-display), sans-serif; font-weight: 900; font-size: clamp(18px, 1.8vw, 24px); text-transform: uppercase; letter-spacing: -0.02em; backface-visibility: visible; }
+@keyframes cube-spin { from { transform: rotateX(-22deg) rotateY(0deg); } to { transform: rotateX(-22deg) rotateY(360deg); } }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 /* ─────────────────────────────────────────────────────────────
-   Mouvement
-   - les cases de la planche tombent l'une après l'autre, avec un léger rebond ;
-   - les mots d'une bulle apparaissent comme s'ils étaient prononcés ;
-   - chaque clic fait jaillir une onomatopée au point touché ;
-   - au défilement, les cases entrent en scène ; les jauges de pouvoir se remplissent ;
-   - au survol, une couverture d'album se soulève et sa trame grossit.
+   Profondeur (3D)
+   - .tilt : la carte s'incline vers la souris (variables posées par <Tilt>) ;
+     ses enfants .lift ressortent en relief ;
+   - .floor : la grille en perspective des couvertures de projet, qui défile au survol ;
+   - .depth-in : les sections se redressent en arrivant à l'écran (défilement piloté par le navigateur).
    ───────────────────────────────────────────────────────────── */
-.panel-drop { animation: panel-drop 0.65s var(--spring) both; }
-@keyframes panel-drop { from { opacity: 0; transform: translateY(-26px) rotate(var(--from-rot, -3deg)) scale(0.96); } }
-.word { display: inline-block; animation: word-in 0.32s var(--spring) both; }
-@keyframes word-in { from { opacity: 0; transform: translateY(6px) scale(0.7); } }
-.bubble-pop { animation: bubble-pop 0.5s var(--spring) both; transform-origin: 15% 100%; }
-@keyframes bubble-pop { from { opacity: 0; transform: scale(0.4); } }
+.tilt { transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform 0.5s var(--ease-out); will-change: transform; }
+.tilt:hover { transition-duration: 0.12s; }
+.tilt .preserve { transform-style: preserve-3d; }
+.tilt .lift { transform: translateZ(28px); }
+.tilt .lift-sm { transform: translateZ(14px); }
 
-/* Onomatopée de clic (créée en JS) */
-.sfx { position: fixed; z-index: 90; pointer-events: none; font-family: var(--font-display), sans-serif; font-size: 34px; letter-spacing: 0.04em; color: var(--yellow); -webkit-text-stroke: 2px #141210; paint-order: stroke fill; text-shadow: 3px 3px 0 #141210; transform: translate(-50%, -50%); animation: sfx 0.7s var(--spring) forwards; }
-@keyframes sfx {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(var(--r, -8deg)); }
-  25% { opacity: 1; transform: translate(-50%, -90%) scale(1.15) rotate(var(--r, -8deg)); }
-  100% { opacity: 0; transform: translate(-50%, -140%) scale(1) rotate(var(--r, -8deg)); }
+.floor { position: absolute; inset: 38% -60% -50%; background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px); background-size: 36px 36px; transform: perspective(380px) rotateX(64deg); transform-origin: top center; mask-image: linear-gradient(to bottom, transparent, #000 45%); transition: background-position 1.6s var(--ease-out); }
+.group:hover .floor { background-position: 0 72px; }
+
+@supports (animation-timeline: view()) {
+  .depth-in { animation: depth-in linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; transform-origin: center bottom; }
+  @keyframes depth-in { from { opacity: 0; transform: perspective(1100px) rotateX(38deg) translateY(90px) scale(0.92); } }
+  .depth-in:nth-child(3n + 2) { animation-range: entry 6% cover 34%; }
+  .depth-in:nth-child(3n + 3) { animation-range: entry 12% cover 40%; }
 }
 
-/* Entrée en scène des cases au défilement */
-.scene { transition: opacity 0.5s ease-out, transform 0.6s var(--spring); }
-[data-inview="false"] .scene { opacity: 0; transform: translateY(24px) rotate(-1.5deg) scale(0.96); }
+@media (prefers-reduced-motion: reduce) {
+  .tilt { transform: none !important; }
+  .depth-in { animation: none !important; }
+  .floor { transition: none; }
+}
 
-/* Jauges de pouvoir (compétences) */
-.power { transform-origin: left; transition: transform 0.6s var(--spring); }
-[data-inview="false"] .power { transform: scaleX(0); }
+/* ─────────────────────────────────────────────────────────────
+   Écran de démarrage (une fois par session)
+   0,15 s : la commande se tape · 1 s : trois étapes passent à « ok » · 1,9 s : chargement
+   2,5 s : le nom · 3,1 s (ou clic / Échap) : l'écran se replie vers le haut.
+   ───────────────────────────────────────────────────────────── */
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--page); cursor: pointer; }
+:root[data-splash="skip"] .splash { display: none; }
+:root[data-splash="done"] .splash { animation: splash-out 0.75s cubic-bezier(0.76, 0, 0.24, 1) forwards; pointer-events: none; }
+:root:not([data-splash]) body { overflow: hidden; }
+@keyframes splash-out { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+.splash-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(circle at center, #000, transparent 70%); animation: splash-grid 3.2s linear both; }
+@keyframes splash-grid { from { opacity: 0; background-position: 0 0; } 20% { opacity: 1; } to { background-position: 0 96px; } }
+.splash-cmd { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: calc(var(--chars) * 1ch); animation: splash-type 0.8s steps(var(--chars)) 0.15s both; }
+@keyframes splash-type { from { width: 0; } }
+.splash-line { animation: splash-line 0.3s var(--ease-out) both; animation-delay: calc(1s + var(--i) * 0.28s); }
+.splash-ok { animation: splash-line 0.2s var(--ease-out) both; animation-delay: calc(1.18s + var(--i) * 0.28s); }
+@keyframes splash-line { from { opacity: 0; transform: translateX(-8px); } }
+.splash-bar { transform-origin: left; animation: splash-bar 0.6s cubic-bezier(0.6, 0, 0.2, 1) 1.9s both; }
+@keyframes splash-bar { from { transform: scaleX(0); } }
+.splash-name { animation: splash-name 0.6s var(--ease-out) 2.45s both; }
+@keyframes splash-name { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }
+.splash-caret { animation: blink 0.9s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 
-/* Couverture d'album */
-.cover-card { transition: transform 0.35s var(--spring), box-shadow 0.35s var(--ease-out); }
-.cover-card:hover, .cover-card:focus-visible { transform: translate(-4px, -6px) rotate(-1.5deg) !important; box-shadow: 10px 12px 0 var(--shadow); }
-.cover-card .cover-dots { transition: background-size 0.4s var(--ease-out); }
-.cover-card:hover .cover-dots { background-size: 13px 13px; }
+/* ─────────────────────────────────────────────────────────────
+   Entrée du héros, juste après le splash (ou dès l'arrivée s'il est sauté).
+   .hero-word : les mots du nom montent depuis un masque ; .hero-in : le reste, en cascade (--d).
+   ───────────────────────────────────────────────────────────── */
+:root { --hero-base: 0ms; }
+:root[data-splash="done"] { --hero-base: 350ms; }
+.hero-mask { display: inline-block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; vertical-align: top; }
+.hero-word { display: inline-block; transform: translateY(110%); }
+.hero-in { opacity: 0; }
+:root[data-splash] .hero-word { animation: hero-word 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--hero-base) + 120ms + var(--d, 0) * 90ms); }
+:root[data-splash] .hero-in { animation: hero-in 0.8s var(--ease-out) both; animation-delay: calc(var(--hero-base) + var(--d, 0) * 110ms); }
+@keyframes hero-word { from { transform: translateY(110%) rotate(4deg); } to { transform: none; } }
+@keyframes hero-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-/* Lignes de vitesse derrière l'illustration du héros */
-.speed line { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 60 400; animation: speed 1.6s linear infinite; opacity: 0.35; }
-@keyframes speed { from { stroke-dashoffset: 460; } to { stroke-dashoffset: 0; } }
-.spark { animation: spark 1.4s steps(2, jump-none) infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes spark { 50% { transform: scale(1.2) rotate(8deg); } }
+/* ─────────────────────────────────────────────────────────────
+   Révélations à l'arrivée à l'écran (<Reveal> pose data-in une fois).
+   L'état caché n'existe qu'avec JavaScript (:root[data-splash], posé par le script du thème) :
+   sans JS, tout reste visible.
+   ───────────────────────────────────────────────────────────── */
+.reveal-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.reveal-ch { display: inline-block; transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: calc(var(--i, 0) * 32ms); }
+.reveal-rule { position: relative; }
+.reveal-rule::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink); transform-origin: left; transition: transform 1.1s cubic-bezier(0.76, 0, 0.24, 1) 0.1s; }
+.reveal-fade { transition: opacity 0.7s var(--ease-out) 0.35s, transform 0.7s var(--ease-out) 0.35s; }
+.reveal-row { transition: opacity 0.6s var(--ease-out) calc(var(--i, 0) * 80ms), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i, 0) * 80ms), color 0.3s var(--ease-out); }
+:root[data-splash] [data-reveal]:not([data-in]) .reveal-ch { transform: translateY(112%) rotate(8deg); }
+:root[data-splash] [data-reveal]:not([data-in]) .reveal-rule::after { transform: scaleX(0); }
+:root[data-splash] [data-reveal]:not([data-in]) .reveal-fade { opacity: 0; transform: translateY(16px); }
+:root[data-splash] [data-reveal]:not([data-in]) .reveal-row { opacity: 0; transform: translateX(-48px); }
+
+/* Aperçu flottant d'un projet, qui suit la souris au-dessus de la liste (<ProjectList>) */
+.ppreview { position: fixed; top: 0; left: 0; z-index: 40; width: 300px; aspect-ratio: 4 / 3; pointer-events: none; opacity: 0; border: 2px solid var(--ink); background: var(--page); overflow: hidden; transition: opacity 0.25s; will-change: transform; }
+.ppreview.is-on { opacity: 1; }
+.ppreview-inner { position: absolute; inset: 0; animation: ppreview-in 0.45s cubic-bezier(0.76, 0, 0.24, 1) both; }
+@keyframes ppreview-in { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (hover: none), (max-width: 1023px) { .ppreview { display: none; } }
+
+/* Bandeau qui défile : la stack, en continu ; s'arrête au survol */
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ─────────────────────────────────────────────────────────────
+   Splash de projet : écran bleu, numéro et titre, puis repli vers le haut (≈ 1,3 s).
+   ───────────────────────────────────────────────────────────── */
+.psplash { position: fixed; inset: 0; z-index: 90; display: grid; align-items: center; background: var(--accent); color: var(--on-accent); pointer-events: none; animation: psplash-out 0.6s cubic-bezier(0.76, 0, 0.24, 1) 0.95s forwards; }
+@keyframes psplash-out { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+.psplash-meta { animation: psplash-rise 0.4s var(--ease-out) both; }
+.psplash-title { animation: psplash-title 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+@keyframes psplash-title { from { opacity: 0; transform: translateY(40%) skewY(4deg); } }
+@keyframes psplash-rise { from { opacity: 0; transform: translateY(10px); } }
+.psplash-bar { transform-origin: left; animation: psplash-bar 0.75s cubic-bezier(0.6, 0, 0.2, 1) 0.15s both; }
+@keyframes psplash-bar { from { transform: scaleX(0); } }
+/* Pendant le splash d'accueil (première visite), il est inutile : on le masque. */
+:root:not([data-splash]) .psplash { display: none; }
+@media (prefers-reduced-motion: reduce) { .psplash { display: none; } }
 
 /* Menu mobile */
 .menu-in > * { animation: rise 0.3s var(--ease-out) both; }
@@ -208,111 +275,26 @@
 .check-draw { stroke-dasharray: 24; stroke-dashoffset: 24; animation: draw 0.45s var(--ease-out) 0.2s forwards; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 
-/* Changements de page (View Transitions) */
-::view-transition { pointer-events: none; }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 200ms; }
-::view-transition-group(site-header) { animation: none; z-index: 100; }
-::view-transition-old(site-header) { display: none; }
-::view-transition-new(site-header) { animation: none; }
-::view-transition-group(.morph) { animation-duration: 380ms; animation-timing-function: var(--ease-out); }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
-  .sfx, .speed { display: none; }
-  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
-}
-
-/* ─────────────────────────────────────────────────────────────
-   Animations de défilement
-   ───────────────────────────────────────────────────────────── */
-
-/* Titre de chapitre qui s'abat : grossit, s'écrase, secoue ; l'onomatopée explose derrière */
-[data-inview="true"] .slam { animation: slam 0.55s var(--spring) both; }
-[data-inview="true"] .slam-caption { animation: rise 0.4s var(--ease-out) both; }
-[data-inview="true"] .slam-sub { animation: rise 0.5s var(--ease-out) 0.35s both; }
-[data-inview="true"] .slam-sfx { animation: sfx-burst 0.7s var(--spring) 0.15s both; }
-[data-inview="false"] :is(.slam, .slam-caption, .slam-sub, .slam-sfx) { opacity: 0; }
-@keyframes slam {
-  0% { opacity: 0; transform: scale(2.4) rotate(-4deg); }
-  55% { opacity: 1; transform: scale(0.94) rotate(1deg); }
-  70% { transform: translateX(-6px) rotate(-1deg); }
-  85% { transform: translateX(4px); }
-  100% { transform: none; }
-}
-@keyframes sfx-burst {
-  0% { opacity: 0; transform: scale(0.2) rotate(-25deg); }
-  60% { opacity: 0.95; transform: scale(1.12) rotate(-8deg); }
-  100% { opacity: 0.9; transform: scale(1) rotate(-10deg); }
-}
-.slam-sfx { transform: rotate(-10deg); }
-
-/* Effet de vitesse au défilement (valeur posée par ScrollFx) */
-.skewable { transform: skewY(var(--skew, 0deg)); transform-origin: center; }
-
-/* Défilement piloté par le navigateur (Chrome, Edge, Safari récent) ; sinon rien ne bouge */
-@supports (animation-timeline: view()) {
-  /* Couvertures d'album qui arrivent en volant, depuis la gauche ou la droite */
-  .fly-in { animation: fly-in linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
-  .fly-in:nth-child(3n + 1) { --fx: -46vw; --fr: -28deg; }
-  .fly-in:nth-child(3n + 2) { --fx: 0; --fr: 14deg; --fy: 260px; }
-  .fly-in:nth-child(3n + 3) { --fx: 46vw; --fr: 30deg; }
-  @keyframes fly-in { from { opacity: 0; translate: var(--fx, 0) var(--fy, 120px); rotate: var(--fr, 0deg); scale: 0.6; } }
-
-  /* Planche d'accueil : en la quittant, chaque calque file à sa vitesse */
-  .par-slow, .par-fast, .par-tilt, .par-zoom { animation-timeline: view(); animation-range: exit 0% exit 100%; animation-fill-mode: both; animation-timing-function: linear; }
-  .par-slow { animation-name: par-slow; }
-  .par-fast { animation-name: par-fast; }
-  .par-tilt { animation-name: par-tilt; }
-  .par-zoom { animation-name: par-zoom; }
-  @keyframes par-slow { to { translate: 0 -60px; } }
-  @keyframes par-fast { to { translate: 0 -220px; rotate: -6deg; } }
-  @keyframes par-tilt { to { translate: 40px 120px; rotate: 18deg; scale: 1.2; } }
-  @keyframes par-zoom { to { scale: 0.86; rotate: -3deg; opacity: 0.4; } }
-
-  /* Cases (compétences, principes, certifications) qui basculent en place, comme une page qu'on tourne */
-  .flip-in { animation: flip-in linear both; animation-timeline: view(); animation-range: entry 5% cover 30%; transform-origin: left bottom; }
-  @keyframes flip-in { from { opacity: 0; rotate: y -70deg; translate: 0 40px; } }
-
-  /* Barre de lecture : un trait d'encre jaune qui avance sous l'en-tête */
+/* Barre de lecture sous l'en-tête */
+@supports (animation-timeline: scroll()) {
   .read-progress { animation: read-progress linear both; animation-timeline: scroll(root); transform-origin: left; }
   @keyframes read-progress { from { scale: 0 1; } to { scale: 1 1; } }
 }
-@supports not (animation-timeline: view()) { .read-progress { display: none; } }
+@supports not (animation-timeline: scroll()) { .read-progress { display: none; } }
+
+/* Changements de page (View Transitions) */
+::view-transition { pointer-events: none; }
+::view-transition-old(root) { animation: vt-out 0.22s ease-in both; }
+::view-transition-new(root) { animation: vt-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-14px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(32px); } }
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+::view-transition-group(.morph) { animation-duration: 320ms; animation-timing-function: var(--ease-out); }
 
 @media (prefers-reduced-motion: reduce) {
-  .fly-in, .par-slow, .par-fast, .par-tilt, .par-zoom, .flip-in, .read-progress { animation: none !important; }
-  .skewable { transform: none; }
-  [data-inview="false"] :is(.slam, .slam-caption, .slam-sub, .slam-sfx) { opacity: 1; }
-}
-
-/* Onomatopée de l'avion en papier : apparaît en fin de strip */
-.plane-sfx { opacity: 0; transform: scale(0.4) rotate(-12deg); transition: opacity 0.2s, transform 0.4s var(--spring); }
-[data-done="true"] .plane-sfx { opacity: 1; transform: rotate(-8deg); }
-
-/* ── Stack : cartes à collectionner ───────────────────── */
-/* Distribution : chaque carte part du paquet (en haut à gauche), tournoie, et se pose en éventail */
-.deal { animation: deal 0.6s var(--spring) both; }
-[data-inview="false"] .deal { animation-play-state: paused; }
-@keyframes deal {
-  from { opacity: 0; transform: translate(-40vw, -60px) rotate(-40deg) scale(0.5); }
-  70% { opacity: 1; transform: rotate(var(--fan, 0deg)) scale(1.04); }
-  to { transform: rotate(calc(var(--fan, 0deg) * 0.18)); }
-}
-/* Inclinaison vers le curseur */
-.trading-card { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s var(--ease-out), box-shadow 0.25s; will-change: transform; }
-.trading-card:hover { box-shadow: 9px 9px 0 var(--shadow); transition-duration: 0.08s; }
-/* Reflet holographique : bandes arc-en-ciel et éclat, qui suivent le curseur */
-.holo { opacity: 0; mix-blend-mode: multiply; transition: opacity 0.25s;
-  background:
-    radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.75), transparent 38%),
-    linear-gradient(115deg, transparent 20%, rgb(255 80 120 / 0.45) 35%, rgb(255 220 60 / 0.45) 45%, rgb(60 220 160 / 0.45) 55%, rgb(80 140 255 / 0.45) 65%, transparent 80%);
-  background-size: 100% 100%, 220% 220%;
-  background-position: 0 0, var(--mx, 50%) var(--my, 50%);
-}
-.trading-card:hover .holo { opacity: 0.6; }
-:root[data-theme="dark"] .holo { mix-blend-mode: screen; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .holo { mix-blend-mode: screen; } }
-@media (prefers-reduced-motion: reduce) {
-  .deal { animation: none; }
-  .trading-card { transform: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  .read-progress, .marquee-track, .cube { animation: none !important; }
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
 }

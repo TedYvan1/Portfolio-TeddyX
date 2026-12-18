@@ -1,7 +1,8 @@
-import { Bangers, Comic_Neue } from "next/font/google";
+import { Archivo, IBM_Plex_Mono } from "next/font/google";
 
-// Lettrage de BD : Bangers pour les titres et les onomatopées, Comic Neue pour les bulles et le texte.
-const bangers = Bangers({ variable: "--font-display", subsets: ["latin"], weight: "400" });
-const comic = Comic_Neue({ variable: "--font-body", subsets: ["latin"], weight: ["400", "700"] });
+// Direction « Signal » : Archivo très gras pour les titres et le texte, IBM Plex Mono pour les détails.
+const archivo = Archivo({ variable: "--font-display", subsets: ["latin"], weight: ["400", "500", "800", "900"] });
+const plexMono = IBM_Plex_Mono({ variable: "--font-code", subsets: ["latin"], weight: ["400", "500"] });
 
-export const fontVariables = `${bangers.variable} ${comic.variable}`;
+// Le texte courant utilise aussi Archivo (en 400 / 500).
+export const fontVariables = `${archivo.variable} ${plexMono.variable}`;

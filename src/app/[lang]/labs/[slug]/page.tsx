@@ -33,10 +33,10 @@ export default async function LabPage({ params }: PageProps<"/[lang]/labs/[slug]
 
   return (
     <article className="container-site py-12 md:py-16">
-      <Link href={`/${locale}/labs`} className="link-underline font-bold">← {dict.labs.back}</Link>
+      <Link href={`/${locale}/labs`} className="mono inline-flex min-h-11 items-center text-[13px] text-muted hover:text-foreground">← {dict.labs.back}</Link>
       <div className="mt-8 max-w-3xl">
-        <p className="caption -rotate-1">{lab.platform}{lab.done_on ? ` · ${lab.done_on}` : ""}</p>
-        <h1 className="pop-title mt-5 text-[clamp(2.6rem,6vw,4.8rem)]">{pick(lab.title, locale)}</h1>
+        <p className="eyebrow">{lab.platform}{lab.done_on ? ` · ${lab.done_on}` : ""}</p>
+        <h1 className="pop-title mt-5 text-[clamp(2.4rem,5.6vw,4.4rem)]">{pick(lab.title, locale)}</h1>
         <p className="mt-5 text-xl text-muted">{pick(lab.summary, locale)}</p>
         {lab.tools.length > 0 && (
           <p className="mt-6 flex flex-wrap gap-2" aria-label={dict.labs.tools}>
@@ -44,7 +44,7 @@ export default async function LabPage({ params }: PageProps<"/[lang]/labs/[slug]
           </p>
         )}
       </div>
-      <div className="panel mt-12 grid max-w-3xl gap-5 p-6 text-lg sm:p-8">
+      <div className="mt-12 grid max-w-3xl gap-5 border-t border-border pt-10 text-lg text-foreground/90">
         {paragraphs.map((paragraph, index) => <p key={index} className="whitespace-pre-line">{paragraph}</p>)}
       </div>
     </article>
