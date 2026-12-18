@@ -77,13 +77,13 @@ export function FileField({ field, value, onUploading }: { field: FileFieldConfi
             return (
               <li key={path} className={isImage ? "w-40" : "flex items-center gap-3"}>
                 {isImage && url ? (
-                  <a href={url} target="_blank" rel="noreferrer" className="relative block aspect-[16/10] overflow-hidden rounded-(--radius) border border-border bg-surface">
+                  <a href={url} target="_blank" rel="noreferrer" className="relative block aspect-[16/10] overflow-hidden border-2 border-ink bg-surface">
                     <Image src={url} alt="" fill sizes="160px" className="object-cover" />
                   </a>
                 ) : (
                   <a href={url ?? "#"} target="_blank" rel="noreferrer" className="tag link-underline text-foreground">{path.split("/").pop()}</a>
                 )}
-                <button type="button" onClick={() => remove(path)} className="mt-1 text-[13px] text-muted hover:text-danger">
+                <button type="button" onClick={() => remove(path)} className="mono mt-1 inline-flex min-h-9 items-center text-[12px] text-muted uppercase hover:text-danger">
                   Retirer<span className="sr-only"> {path.split("/").pop()}</span>
                 </button>
               </li>
@@ -93,13 +93,13 @@ export function FileField({ field, value, onUploading }: { field: FileFieldConfi
       )}
 
       <div className="flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => inputRef.current?.click()} disabled={busy} className="btn btn-secondary disabled:opacity-60">
+        <button type="button" onClick={() => inputRef.current?.click()} disabled={busy} className="btn btn-secondary">
           {busy ? "Envoi…" : paths.length && !multiple ? "Remplacer" : multiple ? "Ajouter des fichiers" : "Choisir un fichier"}
         </button>
         <input ref={inputRef} type="file" accept={field.accept} multiple={multiple} hidden tabIndex={-1} onChange={event => upload(event.currentTarget.files)} />
-        <span className="text-[13px] text-muted">{isImage ? "PNG, JPEG, WebP ou AVIF" : "PDF"} · 10 Mo max.</span>
+        <span className="mono text-[12px] text-muted uppercase">{isImage ? "PNG, JPEG, WebP ou AVIF" : "PDF"} · 10 Mo max.</span>
       </div>
-      {error && <p role="alert" className="text-[13px] text-danger">{error}</p>}
+      {error && <p role="alert" className="mono text-[12.5px] text-danger uppercase">{error}</p>}
     </div>
   );
 }

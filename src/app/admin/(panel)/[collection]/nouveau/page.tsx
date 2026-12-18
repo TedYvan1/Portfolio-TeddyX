@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AdminTitle } from "@/components/admin/admin-title";
 import { RecordForm } from "@/components/admin/record-form";
 import { requireAdmin } from "@/lib/admin/auth";
 import { findCollection, newLabel } from "@/lib/admin/collections";
@@ -23,11 +23,10 @@ export default async function NewRecordPage({ params, searchParams }: PageProps<
   const values = Object.fromEntries(collection.fields.filter(field => field.type === "reference" && typeof query[field.name] === "string").map(field => [field.name, query[field.name]]));
 
   return (
-    <div className="max-w-4xl">
-      <Link href={`/admin/${collection.key}`} className="tag hover:text-foreground">← {collection.label}</Link>
-      <h1 className="mt-3 mb-10 text-3xl font-bold tracking-tight">{newLabel(collection)}</h1>
+    <div className="max-w-5xl">
+      <AdminTitle title={newLabel(collection)} back={{ href: `/admin/${collection.key}`, label: collection.label }} />
       {collection.fields.some(field => field.type === "reference" && !references[field.name]?.length) ? (
-        <p className="border-l-2 border-journey pl-4 text-muted">Ajoute d&apos;abord une catégorie : chaque {collection.singular} doit en avoir une.</p>
+        <p className="mono border-2 border-ink px-4 py-3 text-[12.5px] uppercase">Ajoute d&apos;abord une catégorie : chaque {collection.singular} doit en avoir une.</p>
       ) : (
         <RecordForm fields={collection.fields} values={values} references={references} action={saveRecord.bind(null, collection.key, null)} submitLabel="Créer" />
       )}
