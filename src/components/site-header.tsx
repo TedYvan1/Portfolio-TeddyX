@@ -8,10 +8,10 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { LogoMark } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 
-type Props = { locale: Locale; nav: Dictionary["nav"]; theme: Dictionary["theme"]; comic: Dictionary["comic"] };
+type Props = { locale: Locale; nav: Dictionary["nav"]; theme: Dictionary["theme"] };
 
-/** Bandeau-titre de l'album : le logo en étoile, les chapitres, l'édition jour / nuit. */
-export function SiteHeader({ locale, nav, theme, comic }: Props) {
+/** En-tête collant : logo, quatre entrées, langue, thème, et l'appel à me contacter. */
+export function SiteHeader({ locale, nav, theme }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -29,42 +29,44 @@ export function SiteHeader({ locale, nav, theme, comic }: Props) {
   const links = [
     { href: `/${locale}/projects`, label: nav.projects },
     { href: `/${locale}/labs`, label: nav.labs },
-    { href: `/${locale}#journey`, label: nav.journey },
+    { href: `/${locale}/parcours`, label: nav.journey },
     { href: `/${locale}#contact`, label: nav.contact },
   ];
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header style={{ viewTransitionName: "site-header" }} className={`sticky top-0 z-50 border-b-[3px] transition-[background-color,border-color] duration-200 ${scrolled || open ? "border-ink bg-page" : "border-transparent"}`}>
+    <header style={{ viewTransitionName: "site-header" }} className={`sticky top-0 z-50 border-b transition-colors duration-200 ${scrolled || open ? "border-border bg-page/95 backdrop-blur-sm" : "border-transparent"}`}>
       {/* Barre de lecture : avance avec le défilement de la page */}
-      <span aria-hidden="true" className="read-progress pointer-events-none absolute inset-x-0 -bottom-[5px] h-[5px] border-b-2 border-ink bg-yellow" />
-      <div className="container-site flex h-[72px] items-center justify-between gap-3">
-        <Link href={`/${locale}`} className="flex items-center gap-2" data-sfx>
+      <span aria-hidden="true" className="read-progress pointer-events-none absolute inset-x-0 -bottom-px h-px bg-accent" />
+      <div className="container-site flex h-[68px] items-center justify-between gap-3">
+        <Link href={`/${locale}`} className="flex items-center gap-3">
           <LogoMark />
-          <span className="display text-[26px] leading-none">Ted Yvan <span className="text-red">!</span></span>
+          <span className="mono hidden text-[15px] font-medium sm:inline">ted@kamanan<span className="text-accent">:~$</span></span>
         </Link>
 
-        <nav aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"} className="hidden items-center gap-6 text-[15px] font-bold md:flex">
+        <nav aria-label={locale === "fr" ? "Navigation principale" : "Main navigation"} className="hidden items-center gap-8 text-[15px] md:flex">
           {links.map(link => (
-            <Link key={link.href} href={link.href} className="link-underline inline-flex min-h-11 items-center" aria-current={pathname === link.href ? "page" : undefined}>
+            <Link key={link.href} href={link.href} className={`inline-flex min-h-11 items-center transition-colors hover:text-foreground ${isCurrent(link.href) ? "text-foreground" : "text-muted"}`} aria-current={isCurrent(link.href) ? "page" : undefined}>
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <Link href={switchHref} hrefLang={other} lang={other} className="inline-flex h-11 items-center px-2 text-sm font-bold whitespace-nowrap text-muted hover:text-foreground" aria-label={`${nav.language} : ${nav.switchTo}`}>
-            <span className="text-foreground">{locale.toUpperCase()}</span>/{other.toUpperCase()}
+        <div className="flex items-center gap-1">
+          <Link href={switchHref} hrefLang={other} lang={other} className="mono inline-flex h-11 items-center px-2 text-[13px] whitespace-nowrap text-muted hover:text-foreground" aria-label={`${nav.language} : ${nav.switchTo}`}>
+            <span className="text-foreground">{locale.toUpperCase()}</span>&nbsp;/&nbsp;{other.toUpperCase()}
           </Link>
-          <ThemeToggle t={theme} day={comic.day} night={comic.night} />
+          <ThemeToggle t={theme} />
+          <Link href={`/${locale}#contact`} className="btn btn-primary ml-2 hidden min-h-10 px-4 md:inline-flex">{nav.cta}</Link>
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-(--radius) border-[3px] border-ink bg-panel shadow-[3px_3px_0_var(--shadow)] md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-(--radius) border border-border md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? nav.closeMenu : nav.openMenu}
             onClick={() => setOpen(value => !value)}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
             </svg>
           </button>
@@ -72,16 +74,14 @@ export function SiteHeader({ locale, nav, theme, comic }: Props) {
       </div>
 
       {open && (
-        <nav id="mobile-menu" aria-label={locale === "fr" ? "Navigation mobile" : "Mobile navigation"} className="menu-in container-site grid gap-2 pb-6 md:hidden">
+        <nav id="mobile-menu" aria-label={locale === "fr" ? "Navigation mobile" : "Mobile navigation"} className="menu-in container-site grid pb-6 md:hidden">
           {links.map((link, index) => (
-            <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="panel flex items-baseline gap-3 px-4 py-3" style={{ transform: `rotate(${index % 2 ? 0.6 : -0.6}deg)` }}>
-              <span className="display text-red">{comic.chapter} {index + 1}</span>
-              <span className="text-lg font-bold">{link.label}</span>
+            <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="flex items-baseline gap-4 border-b border-border py-4" aria-current={isCurrent(link.href) ? "page" : undefined}>
+              <span className="mono text-[13px] text-accent">{String(index + 1).padStart(2, "0")}</span>
+              <span className="text-lg font-medium">{link.label}</span>
             </Link>
           ))}
-          <Link href={`/${locale}#contact`} onClick={() => setOpen(false)} className="btn btn-primary mt-2">
-            {nav.cta} !
-          </Link>
+          <Link href={`/${locale}#contact`} onClick={() => setOpen(false)} className="btn btn-primary mt-5">{nav.cta}</Link>
         </nav>
       )}
     </header>

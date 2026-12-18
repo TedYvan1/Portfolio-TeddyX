@@ -18,8 +18,8 @@ function subscribe(callback: () => void) {
   return () => { observer.disconnect(); media.removeEventListener("change", callback); };
 }
 
-/** Choix de l'édition : jour (papier journal) ou nuit (encre crème sur bleu nuit). */
-export function ThemeToggle({ t, day, night }: { t: { label: string; toLight: string; toDark: string }; day: string; night: string }) {
+/** Bascule entre le thème clair et le thème sombre. */
+export function ThemeToggle({ t }: { t: { label: string; toLight: string; toDark: string } }) {
   const theme = useSyncExternalStore(subscribe, current, () => null);
   const next: Theme = theme === "dark" ? "light" : "dark";
 
@@ -37,15 +37,14 @@ export function ThemeToggle({ t, day, night }: { t: { label: string; toLight: st
   };
 
   return (
-    <button type="button" data-sfx onClick={toggle} className="flex h-11 items-center gap-2 rounded-(--radius) border-[3px] border-ink bg-panel px-2.5 text-sm font-bold shadow-[3px_3px_0_var(--shadow)] transition-transform active:translate-x-0.5 active:translate-y-0.5" aria-label={theme ? (next === "dark" ? t.toDark : t.toLight) : t.label} title={t.label}>
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+    <button type="button" onClick={toggle} className="grid h-11 w-11 place-items-center rounded-(--radius) text-muted transition-colors hover:text-foreground" aria-label={theme ? (next === "dark" ? t.toDark : t.toLight) : t.label} title={t.label}>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {theme === "dark" ? (
-          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="var(--yellow)" stroke="var(--ink)" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" />
         ) : (
-          <g stroke="var(--ink)" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="5" fill="var(--yellow)" /><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2 2M17.4 17.4l2 2M4.6 19.4l2-2M17.4 6.6l2-2" /></g>
+          <g><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></g>
         )}
       </svg>
-      <span className="hidden whitespace-nowrap uppercase sm:inline">{theme === "dark" ? night : day}</span>
     </button>
   );
 }

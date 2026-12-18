@@ -3,7 +3,8 @@
     "title": "Ted Yvan Kamanan — Réseaux, sécurité et génie logiciel",
     "description": "Étudiant en réseaux, sécurité informatique et génie logiciel à Abidjan. Applications web et mobiles sécurisées, à la recherche d'un stage.",
     "projectsTitle": "Projets",
-    "labsTitle": "Labs réseau & sécurité"
+    "labsTitle": "Labs réseau & sécurité",
+    "journeyTitle": "Parcours"
   },
   "nav": {
     "home": "Accueil",
@@ -141,52 +142,19 @@
     "toLight": "Passer au thème clair",
     "toDark": "Passer au thème sombre"
   },
-  "comic": {
-    "issue": "Épisode 1",
-    "place": "Abidjan, de nos jours…",
-    "meanwhile": "Pendant ce temps, entre Abidjan et Bouaké…",
-    "next": "À suivre",
-    "contents": "Au sommaire",
-    "chapter": "Chapitre",
-    "end": "Fin de l’épisode",
-    "publisher": "Éditions Ted Yvan",
-    "sfx": [
-      "CLIC !",
-      "TAP !",
-      "ZIP !",
-      "POP !",
-      "TCHAK !"
-    ],
-    "night": "Édition de nuit",
-    "day": "Édition de jour",
-    "issueShort": "N°",
-    "with": "Avec",
-    "soon": "Bientôt dans vos kiosques…",
-    "oops": "OUPS !",
-    "cta": "Lui écrire",
-    "bzzt": "BZZT !",
-    "lab": "Le labo",
-    "hello": "Salut ! Moi c’est",
-    "chapterSfx": {
-      "projects": "BAM !",
-      "skills": "POW !",
-      "journey": "VROUM !",
-      "about": "HÉ HO !",
-      "contact": "DRING !",
-      "fly": "ZOOOM !",
-      "scroll": "Défilez, l’histoire avance →"
-    },
-    "deck": {
-      "all": "Toutes",
-      "hint": "Choisis une famille : les cartes se distribuent. Survole-les pour les faire briller.",
-      "cards": "cartes",
-      "rarity": [
-        "Commune",
-        "Rare",
-        "Légendaire"
-      ],
-      "families": "Familles de compétences",
-      "swipe": "Fais glisser pour voir les {n} cartes"
-    }
+  "ui": {
+    "traceroute": "traceroute ted",
+    "hops": "étapes",
+    "you": "votre équipe ?",
+    "scene": "Réseau en 3D : chaque point est un nœud, le chemin ambre retrace mon parcours jusqu’à votre équipe.",
+    "more": "Aller plus loin",
+    "journeyText": "Formation, certifications, langues et façon de travailler.",
+    "labsText": "Comptes rendus de TP : topologies, configurations, failles testées et corrigées.",
+    "stack": "Stack",
+    "soon": "Bientôt disponible",
+    "featured": "Projets phares",
+    "levels": "Niveau",
+    "open": "Ouvrir",
+    "available": "Disponible"
   }
 }
