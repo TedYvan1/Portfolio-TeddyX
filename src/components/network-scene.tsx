@@ -40,7 +40,7 @@ export function NetworkScene({ label, className = "" }: { label: string; classNa
       camera.position.set(0, 0, 8.4);
       const world = new THREE.Group();
       world.rotation.x = 0.18;
-      world.position.set(0.25, 0.45, 0);
+      world.position.set(0, 0.1, 0);
       scene.add(world);
 
       // Nœuds : sphère de Fibonacci, rayon légèrement irrégulier (graine fixe : même dessin à chaque visite).
@@ -148,18 +148,18 @@ export function NetworkScene({ label, className = "" }: { label: string; classNa
       const readColors = () => {
         const css = getComputedStyle(document.documentElement);
         const color = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
-        edgeMaterial.color.set(color("--line-strong", "#3a3f4b"));
-        nodeMaterial.color.set(color("--ink-2", "#9aa0a6"));
+        edgeMaterial.color.set(color("--ink-3", "#595959"));
+        nodeMaterial.color.set(color("--ink", "#0a0a0a"));
         routeMaterial.color.set(color("--accent", "#f2a93b"));
         lastMaterial.color.set(color("--ok", "#7dd3a8"));
         ringMaterial.color.set(color("--ok", "#7dd3a8"));
-        orbitMaterial.color.set(color("--line-strong", "#3a3f4b"));
-        satelliteMaterial.color.set(color("--ink", "#e8e6e1"));
+        orbitMaterial.color.set(color("--ink", "#0a0a0a"));
+        satelliteMaterial.color.set(color("--accent", "#1f3bff"));
       };
       readColors();
 
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      let visible = true;
+      let visible = false;
       let frame = 0;
       let pointerX = 0;
       let pointerY = 0;
@@ -175,12 +175,12 @@ export function NetworkScene({ label, className = "" }: { label: string; classNa
       const draw = (time: number) => {
         const t = (time - start) / 1000;
         const still = motion.matches;
-        if (!introStart && document.documentElement.dataset.splash) introStart = time + (document.documentElement.dataset.splash === "done" ? 250 : 0);
+        if (!introStart && visible && document.documentElement.dataset.splash) introStart = time + (document.documentElement.dataset.splash === "done" ? 250 : 0);
         const intro = still ? 99 : introStart ? (time - introStart) / 1000 : -1;
         const zoom = ease(intro / 2);
         camera.position.z = baseZ + (1 - zoom) * 16;
-        edgeMaterial.opacity = 0.7 * ease(intro / 1.6);
-        orbitMaterial.opacity = 0.5 * ease((intro - 0.8) / 1.2);
+        edgeMaterial.opacity = 0.45 * ease(intro / 1.6);
+        orbitMaterial.opacity = 0.35 * ease((intro - 0.8) / 1.2);
         routeGeometry.setDrawRange(0, Math.floor(routeCount * ease((intro - 0.7) / 1.5) / 3) * 3);
         lookX += (pointerX - lookX) * 0.05;
         lookY += (pointerY - lookY) * 0.05;

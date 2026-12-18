@@ -21,7 +21,7 @@ export default async function JourneyPage() {
       {/* Profil */}
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end">
         <div>
-          <SectionHeading as="h1" eyebrow={dict.journey.eyebrow} title={dict.journey.title} />
+          <SectionHeading as="h1" title={dict.journey.eyebrow} subtitle={dict.journey.title} />
           <p className="mt-6 max-w-[60ch] text-lg text-foreground/85">{pick(profile.bio, locale)}</p>
           {cvUrl && <a href={cvUrl} target="_blank" rel="noreferrer" className="btn btn-secondary mt-8">{dict.hero.cv} ↓</a>}
         </div>
@@ -37,9 +37,9 @@ export default async function JourneyPage() {
           {languages.length > 0 && (
             <div>
               <h2 className="mono text-[12.5px] tracking-wider text-muted uppercase">{dict.about.languages}</h2>
-              <dl className="mt-3 border-t border-border">
+              <dl className="mt-3 border-t-2 border-ink">
                 {languages.map(item => (
-                  <div key={pick(item.name, "fr")} className="flex justify-between gap-4 border-b border-border py-2.5">
+                  <div key={pick(item.name, "fr")} className="flex justify-between gap-4 border-b border-ink py-2.5">
                     <dt>{pick(item.name, locale)}</dt>
                     <dd className="mono text-[13px] text-muted">{pick(item.level, locale)}</dd>
                   </div>
@@ -53,11 +53,11 @@ export default async function JourneyPage() {
       {/* Formation : une ligne de temps verticale */}
       {educations.length > 0 && (
         <section className="pt-24 md:pt-32" aria-labelledby="education-title">
-          <SectionHeading id="education-title" index={1} eyebrow={dict.journey.education} title={dict.about.title} />
-          <ol className="relative mt-12 grid gap-4 border-l border-border pl-8 md:pl-10">
+          <SectionHeading id="education-title" index={1} title={dict.journey.education} subtitle={dict.about.title} />
+          <ol className="relative mt-12 grid gap-4 border-l-2 border-ink pl-8 md:pl-10">
             {educations.map((item, index) => (
               <li key={pick(item.title, "fr")} className="depth-in relative">
-                <span aria-hidden="true" className={`absolute top-6 -left-[calc(2rem+5px)] h-2.5 w-2.5 rounded-full md:-left-[calc(2.5rem+5px)] ${index === 0 ? "bg-accent" : "border border-border-strong bg-page"}`} />
+                <span aria-hidden="true" className={`absolute top-7 -left-[calc(2rem+7px)] h-3 w-3 md:-left-[calc(2.5rem+7px)] ${index === 0 ? "bg-accent" : "border-2 border-ink bg-page"}`} />
                 <Tilt max={3}>
                   <div className="preserve panel grid gap-2 p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8">
                     <div className="lift-sm">
@@ -77,10 +77,10 @@ export default async function JourneyPage() {
       {/* Certifications */}
       {certifications.length > 0 && (
         <section className="pt-24 md:pt-32" aria-labelledby="certifications-title">
-          <SectionHeading id="certifications-title" index={2} eyebrow={dict.journey.certifications} title={dict.journey.certifications} />
-          <ul className="mt-10 border-t border-border">
+          <SectionHeading id="certifications-title" index={2} title={dict.journey.certifications} />
+          <ul className="mt-10 border-t-2 border-ink">
             {certifications.map(item => (
-              <li key={pick(item.title, "fr")} className="grid grid-cols-[64px_minmax(0,1fr)] gap-4 border-b border-border py-5 sm:grid-cols-[80px_minmax(0,1fr)_auto] sm:items-baseline">
+              <li key={pick(item.title, "fr")} className="grid grid-cols-[64px_minmax(0,1fr)] gap-4 border-b border-ink py-5 sm:grid-cols-[80px_minmax(0,1fr)_auto] sm:items-baseline">
                 <span className="mono text-[14px] text-accent">{item.year ?? "—"}</span>
                 <span>
                   {item.url ? (
@@ -100,7 +100,7 @@ export default async function JourneyPage() {
       {/* Façon de travailler */}
       {principles.length > 0 && (
         <section className="pt-24 md:pt-32" aria-labelledby="principles-title">
-          <SectionHeading id="principles-title" index={3} eyebrow={dict.about.eyebrow} title={dict.seeking.title} />
+          <SectionHeading id="principles-title" index={3} title={dict.about.eyebrow} subtitle={dict.seeking.title} />
           <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((principle, index) => (
               <li key={pick(principle.title, "fr")} className="depth-in h-full">

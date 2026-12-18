@@ -146,7 +146,7 @@
     "traceroute": "traceroute ted",
     "hops": "étapes",
     "you": "votre équipe ?",
-    "scene": "Réseau en 3D : chaque point est un nœud, le chemin ambre retrace mon parcours jusqu’à votre équipe.",
+    "scene": "Réseau en 3D : chaque point est un nœud, le chemin bleu retrace mon parcours jusqu’à votre équipe.",
     "more": "Aller plus loin",
     "journeyText": "Formation, certifications, langues et façon de travailler.",
     "labsText": "Comptes rendus de TP : topologies, configurations, failles testées et corrigées.",
@@ -166,6 +166,17 @@
       "loading": "chargement",
       "skip": "Échap ou clic pour passer"
     },
-    "marquee": "Stack"
+    "marquee": "Stack",
+    "cube": [
+      "Réseau",
+      "Sécu",
+      "Web",
+      "Mobile",
+      "API",
+      "Linux"
+    ],
+    "cubeCaption": "↻ six domaines, un seul profil",
+    "journeyAll": "Parcours complet",
+    "reach": "Le réseau mène jusqu’à vous."
   }
 }

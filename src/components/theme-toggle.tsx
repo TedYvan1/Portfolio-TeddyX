@@ -7,7 +7,7 @@ type Theme = "light" | "dark";
 function current(): Theme {
   const forced = document.documentElement.dataset.theme;
   if (forced === "light" || forced === "dark") return forced;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "light"; // Signal : clair par défaut, quel que soit le système
 }
 
 function subscribe(callback: () => void) {

@@ -14,7 +14,7 @@ async function currentYear() {
   return new Date().getFullYear();
 }
 
-/** Pied de page : identité, liens, retour en haut. */
+/** Pied de page : identité, liens, retour en haut, sur un filet noir. */
 export async function SiteFooter({ locale, dict, profile }: { locale: Locale; dict: Dictionary; profile: Profile }) {
   const year = await currentYear();
   const links = [
@@ -25,27 +25,24 @@ export async function SiteFooter({ locale, dict, profile }: { locale: Locale; di
   ].filter((link): link is { label: string; href: string } => Boolean(link.href));
 
   return (
-    <footer className="mt-32 border-t border-border">
-      <div className="container-site grid gap-8 py-10 md:grid-cols-[1.3fr_1fr_auto] md:items-center">
-        <Link href={`/${locale}`} className="flex items-center gap-4">
-          <LogoMark size={40} />
-          <span>
-            <span className="block font-medium">{profile.display_name}</span>
-            <span className="block text-[15px] text-muted">{pick(profile.role, locale)} · {profile.location}</span>
-          </span>
+    <footer className="mt-32 border-t-2 border-ink">
+      <div className="container-site mono grid gap-6 py-8 text-[12.5px] uppercase md:grid-cols-[1fr_auto_auto] md:items-center md:gap-10">
+        <Link href={`/${locale}`} className="flex items-center gap-4 normal-case">
+          <LogoMark size={22} />
+          <span className="mono text-[12.5px] text-muted uppercase">{pick(profile.role, locale)} · {profile.location}</span>
         </Link>
         <ul className="flex flex-wrap gap-x-6">
           {links.map(link => (
             <li key={link.label}>
-              <a href={link.href} className="mono inline-flex min-h-11 items-center text-[13px] text-muted hover:text-foreground" {...(link.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
+              <a href={link.href} className="inline-flex min-h-11 items-center hover:text-accent" {...(link.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
                 {link.label} ↗
               </a>
             </li>
           ))}
         </ul>
-        <div className="mono flex flex-col gap-1 text-[13px] text-muted md:items-end">
-          <a href="#top" className="inline-flex min-h-11 items-center text-foreground hover:text-accent">↑ {dict.footer.top}</a>
-          <p>© {year} {profile.display_name}. {dict.footer.rights}</p>
+        <div className="flex flex-col gap-1 md:items-end">
+          <a href="#top" className="inline-flex min-h-11 items-center hover:text-accent">↑ {dict.footer.top}</a>
+          <p className="text-muted">© {year} {profile.display_name}</p>
         </div>
       </div>
     </footer>

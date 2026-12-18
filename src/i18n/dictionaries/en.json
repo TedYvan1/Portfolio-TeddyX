@@ -146,7 +146,7 @@
     "traceroute": "traceroute ted",
     "hops": "hops",
     "you": "your team?",
-    "scene": "3D network: each dot is a node, the amber path traces my journey to your team.",
+    "scene": "3D network: each dot is a node, the blue path traces my journey to your team.",
     "more": "Go further",
     "journeyText": "Education, certifications, languages and how I work.",
     "labsText": "Lab write-ups: topologies, configurations, vulnerabilities tested and fixed.",
@@ -166,6 +166,17 @@
       "loading": "loading",
       "skip": "Esc or click to skip"
     },
-    "marquee": "Stack"
+    "marquee": "Stack",
+    "cube": [
+      "Network",
+      "Security",
+      "Web",
+      "Mobile",
+      "API",
+      "Linux"
+    ],
+    "cubeCaption": "↻ six fields, one profile",
+    "journeyAll": "Full journey",
+    "reach": "The network leads to you."
   }
 }

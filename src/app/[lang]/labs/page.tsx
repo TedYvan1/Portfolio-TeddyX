@@ -15,7 +15,7 @@ export default async function LabsPage() {
   const [locale, dict, { labs }] = await Promise.all([getLocale(), getDictionary(), getContent()]);
   return (
     <div className="container-site py-14 md:py-20">
-      <SectionHeading as="h1" eyebrow={dict.labs.eyebrow} title={dict.labs.title} subtitle={dict.labs.subtitle} />
+      <SectionHeading as="h1" title={dict.labs.eyebrow} subtitle={dict.labs.subtitle} />
       {labs.length ? (
         <ul className="mt-14 grid gap-6 md:grid-cols-2">
           {labs.map(lab => (
