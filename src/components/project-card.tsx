@@ -35,10 +35,10 @@ export function ProjectStatus({ project, dict }: { project: Project; dict: Dicti
 export function ProjectRow({ project, locale, dict, index = 0 }: { project: Project; locale: Locale; dict: Dictionary; index?: number }) {
   const status = project.status === "in_progress" ? dict.projects.inProgress : dict.projects.done;
   return (
-    <Link href={`/${locale}/projects/${project.slug}`} className="prow group grid grid-cols-[56px_minmax(0,1fr)] items-center gap-x-6 gap-y-2 border-b-2 border-ink px-3 py-7 md:grid-cols-[80px_minmax(0,1fr)_minmax(0,1.1fr)_170px]">
+    <Link href={`/${locale}/projects/${project.slug}`} data-row={index} style={{ ["--i" as string]: index }} className="prow reveal-row group grid grid-cols-[56px_minmax(0,1fr)] items-center gap-x-6 gap-y-2 border-b-2 border-ink px-3 py-7 md:grid-cols-[80px_minmax(0,1fr)_minmax(0,1.1fr)_170px]">
       <span className="mono prow-soft text-[14px] text-accent">{number(index)}</span>
       <ViewTransition name={`project-title-${project.slug}`} share="morph" default="none">
-        <span className="display w-fit text-[clamp(1.9rem,3.8vw,3.2rem)]">{pick(project.title, locale)}</span>
+        <span className="prow-title display w-fit text-[clamp(1.9rem,3.8vw,3.2rem)]">{pick(project.title, locale)}</span>
       </ViewTransition>
       <span className="prow-soft col-start-2 text-[16px] text-muted md:col-start-auto">{pick(project.summary, locale)}</span>
       <span className="mono prow-soft col-start-2 text-[12px] text-muted uppercase md:col-start-auto md:text-right">
@@ -46,4 +46,13 @@ export function ProjectRow({ project, locale, dict, index = 0 }: { project: Proj
       </span>
     </Link>
   );
+}
+
+/** Données de l'aperçu flottant (voir ProjectList) pour chaque projet, dans l'ordre de la liste. */
+export function projectPreviews(projects: Project[]) {
+  return projects.map((project, index) => ({
+    number: number(index),
+    tech: project.tech.slice(0, 3).join(" · "),
+    cover: mediaUrl(project.cover_path),
+  }));
 }

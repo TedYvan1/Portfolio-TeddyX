@@ -3,7 +3,9 @@ import Link from "next/link";
 import { pick } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { getContent, mediaUrl } from "@/lib/content";
-import { ProjectRow } from "@/components/project-card";
+import { ProjectRow, projectPreviews } from "@/components/project-card";
+import { ProjectList } from "@/components/project-list";
+import { Marquee } from "@/components/marquee";
 import { SectionHeading } from "@/components/section-heading";
 import { ContactForm } from "@/components/contact-form";
 import { NetworkScene } from "@/components/network-scene";
@@ -95,25 +97,15 @@ export default async function Home() {
       </section>
 
       {/* ── Bandeau noir : la stack qui défile ─────────── */}
-      {stack.length > 0 && (
-        <section className="marquee overflow-hidden bg-ink py-4 text-page" aria-label={ui.stack}>
-          <ul className="marquee-track">
-            {[...stack, ...stack].map((name, index) => (
-              <li key={`${name}-${index}`} aria-hidden={index >= stack.length || undefined} className="mono flex items-center gap-7 pr-7 text-[clamp(1.1rem,2vw,1.4rem)] whitespace-nowrap uppercase">
-                {name}<span aria-hidden="true" className="text-accent">✱</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {stack.length > 0 && <Marquee items={stack} label={ui.stack} />}
 
       {/* ── (01) Projets ─────────── */}
       {projects.length > 0 && (
         <section id="projects" className="container-site scroll-mt-24 pt-24 md:pt-32" aria-labelledby="projects-title">
           <SectionHeading id="projects-title" index={1} title={dict.projects.eyebrow} eyebrow={ui.featured} />
-          <div className="depth-in">
+          <ProjectList previews={projectPreviews(projects)}>
             {projects.map((project, index) => <ProjectRow key={project.slug} project={project} locale={locale} dict={dict} index={index} />)}
-          </div>
+          </ProjectList>
           <Link href={`/${locale}/projects`} className="mono mt-6 inline-flex min-h-11 items-center text-[13px] uppercase hover:text-accent">{dict.projects.all} →</Link>
         </section>
       )}
@@ -124,8 +116,8 @@ export default async function Home() {
           <SectionHeading id="skills-title" index={2} title={ui.stack} eyebrow={dict.skills.eyebrow} />
           <div className="depth-in grid border-l-2 border-ink sm:grid-cols-2 lg:grid-cols-5">
             {skills.map(category => (
-              <div key={pick(category.name, "fr")} className="border-r-2 border-b-2 border-ink p-6">
-                <h3 className="mono text-[12.5px] font-medium tracking-normal text-accent uppercase">{pick(category.name, locale)}</h3>
+              <div key={pick(category.name, "fr")} className="cell border-r-2 border-b-2 border-ink p-6">
+                <h3 className="cell-label mono text-[12.5px] font-medium tracking-normal text-accent uppercase">{pick(category.name, locale)}</h3>
                 <ul className="mt-4 grid gap-2">
                   {category.skills.map(skill => (
                     <li key={skill.name} className="flex items-baseline justify-between gap-3 font-medium">
