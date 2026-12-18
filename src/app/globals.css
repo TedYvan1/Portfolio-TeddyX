@@ -161,7 +161,9 @@
 
 @supports (animation-timeline: view()) {
   .depth-in { animation: depth-in linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; transform-origin: center bottom; }
-  @keyframes depth-in { from { opacity: 0; transform: perspective(1200px) rotateX(22deg) translateY(56px); } }
+  @keyframes depth-in { from { opacity: 0; transform: perspective(1100px) rotateX(38deg) translateY(90px) scale(0.92); } }
+  .depth-in:nth-child(3n + 2) { animation-range: entry 6% cover 34%; }
+  .depth-in:nth-child(3n + 3) { animation-range: entry 12% cover 40%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -169,6 +171,50 @@
   .depth-in { animation: none !important; }
   .floor { transition: none; }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Écran de démarrage (une fois par session)
+   0,15 s : la commande se tape · 1 s : trois étapes passent à « ok » · 1,9 s : chargement
+   2,5 s : le nom · 3,1 s (ou clic / Échap) : l'écran se replie vers le haut.
+   ───────────────────────────────────────────────────────────── */
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--page); cursor: pointer; }
+:root[data-splash="skip"] .splash { display: none; }
+:root[data-splash="done"] .splash { animation: splash-out 0.75s cubic-bezier(0.76, 0, 0.24, 1) forwards; pointer-events: none; }
+:root:not([data-splash]) body { overflow: hidden; }
+@keyframes splash-out { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+.splash-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(circle at center, #000, transparent 70%); animation: splash-grid 3.2s linear both; }
+@keyframes splash-grid { from { opacity: 0; background-position: 0 0; } 20% { opacity: 1; } to { background-position: 0 96px; } }
+.splash-cmd { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: calc(var(--chars) * 1ch); animation: splash-type 0.8s steps(var(--chars)) 0.15s both; }
+@keyframes splash-type { from { width: 0; } }
+.splash-line { animation: splash-line 0.3s var(--ease-out) both; animation-delay: calc(1s + var(--i) * 0.28s); }
+.splash-ok { animation: splash-line 0.2s var(--ease-out) both; animation-delay: calc(1.18s + var(--i) * 0.28s); }
+@keyframes splash-line { from { opacity: 0; transform: translateX(-8px); } }
+.splash-bar { transform-origin: left; animation: splash-bar 0.6s cubic-bezier(0.6, 0, 0.2, 1) 1.9s both; }
+@keyframes splash-bar { from { transform: scaleX(0); } }
+.splash-name { animation: splash-name 0.6s var(--ease-out) 2.45s both; }
+@keyframes splash-name { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }
+.splash-caret { animation: blink 0.9s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ─────────────────────────────────────────────────────────────
+   Entrée du héros, juste après le splash (ou dès l'arrivée s'il est sauté).
+   .hero-word : les mots du nom montent depuis un masque ; .hero-in : le reste, en cascade (--d).
+   ───────────────────────────────────────────────────────────── */
+:root { --hero-base: 0ms; }
+:root[data-splash="done"] { --hero-base: 350ms; }
+.hero-mask { display: inline-block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; vertical-align: top; }
+.hero-word { display: inline-block; transform: translateY(110%); }
+.hero-in { opacity: 0; }
+:root[data-splash] .hero-word { animation: hero-word 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--hero-base) + 120ms + var(--d, 0) * 90ms); }
+:root[data-splash] .hero-in { animation: hero-in 0.8s var(--ease-out) both; animation-delay: calc(var(--hero-base) + var(--d, 0) * 110ms); }
+@keyframes hero-word { from { transform: translateY(110%) rotate(4deg); } to { transform: none; } }
+@keyframes hero-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Bandeau qui défile : la stack, en continu ; s'arrête au survol */
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* Menu mobile */
 .menu-in > * { animation: rise 0.3s var(--ease-out) both; }
@@ -198,6 +244,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
-  .read-progress { animation: none !important; }
+  .read-progress, .marquee-track { animation: none !important; }
   ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
 }

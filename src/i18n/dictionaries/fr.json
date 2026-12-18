@@ -155,6 +155,17 @@
     "featured": "Projets phares",
     "levels": "Niveau",
     "open": "Ouvrir",
-    "available": "Disponible"
+    "available": "Disponible",
+    "splash": {
+      "command": "ssh visiteur@ted-kamanan.dev",
+      "steps": [
+        "résolution de l’hôte",
+        "poignée de main TLS",
+        "authentification"
+      ],
+      "loading": "chargement",
+      "skip": "Échap ou clic pour passer"
+    },
+    "marquee": "Stack"
   }
 }

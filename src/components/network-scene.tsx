@@ -75,7 +75,7 @@ export function NetworkScene({ label, className = "" }: { label: string; classNa
       });
       const edgeGeometry = new THREE.BufferGeometry();
       edgeGeometry.setAttribute("position", new THREE.Float32BufferAttribute(segments, 3));
-      const edgeMaterial = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.7 });
+      const edgeMaterial = new THREE.LineBasicMaterial({ transparent: true, opacity: 0 });
       world.add(new THREE.LineSegments(edgeGeometry, edgeMaterial));
 
       const nodeGeometry = new THREE.BufferGeometry().setFromPoints(points);
@@ -101,6 +101,7 @@ export function NetworkScene({ label, className = "" }: { label: string; classNa
 
       const hopGeometry = new THREE.SphereGeometry(0.08, 20, 16);
       const lastMaterial = new THREE.MeshBasicMaterial();
+      const satelliteMaterial = new THREE.MeshBasicMaterial();
       hops.forEach((hop, index) => {
         const marker = new THREE.Mesh(hopGeometry, index === hops.length - 1 ? lastMaterial : routeMaterial);
         marker.position.copy(hop);
@@ -113,9 +114,36 @@ export function NetworkScene({ label, className = "" }: { label: string; classNa
       ring.position.copy(hops[hops.length - 1]);
       ring.lookAt(hops[hops.length - 1].clone().multiplyScalar(2));
       world.add(ring);
-      // Le paquet qui voyage sur le chemin.
-      const packet = new THREE.Mesh(new THREE.SphereGeometry(0.055, 16, 12), lastMaterial);
-      world.add(packet);
+      // Trois paquets qui voyagent sur le chemin, décalés d'un tiers.
+      const packetGeometry = new THREE.SphereGeometry(0.055, 16, 12);
+      const packets = [0, 1, 2].map(() => {
+        const mesh = new THREE.Mesh(packetGeometry, lastMaterial);
+        world.add(mesh);
+        return mesh;
+      });
+
+      // Deux orbites inclinées autour de la sphère, chacune avec ses satellites.
+      const orbitMaterial = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.5 });
+      const satelliteGeometry = new THREE.SphereGeometry(0.045, 12, 10);
+      const orbits = [
+        { radius: R * 1.42, tilt: [1.15, 0.2, 0.35], speed: 0.32, count: 3 },
+        { radius: R * 1.62, tilt: [1.45, -0.5, -0.2], speed: -0.2, count: 2 },
+      ].map(({ radius, tilt, speed, count }) => {
+        const pivot = new THREE.Group();
+        pivot.rotation.set(tilt[0], tilt[1], tilt[2]);
+        const circle = new THREE.EllipseCurve(0, 0, radius, radius).getPoints(128).map(p => new THREE.Vector3(p.x, p.y, 0));
+        pivot.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(circle), orbitMaterial));
+        const spinner = new THREE.Group();
+        for (let i = 0; i < count; i++) {
+          const satellite = new THREE.Mesh(satelliteGeometry, satelliteMaterial);
+          const angle = (i / count) * Math.PI * 2;
+          satellite.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 0);
+          spinner.add(satellite);
+        }
+        pivot.add(spinner);
+        world.add(pivot);
+        return { spinner, speed };
+      });
 
       const readColors = () => {
         const css = getComputedStyle(document.documentElement);
@@ -125,6 +153,8 @@ export function NetworkScene({ label, className = "" }: { label: string; classNa
         routeMaterial.color.set(color("--accent", "#f2a93b"));
         lastMaterial.color.set(color("--ok", "#7dd3a8"));
         ringMaterial.color.set(color("--ok", "#7dd3a8"));
+        orbitMaterial.color.set(color("--line-strong", "#3a3f4b"));
+        satelliteMaterial.color.set(color("--ink", "#e8e6e1"));
       };
       readColors();
 
@@ -136,16 +166,34 @@ export function NetworkScene({ label, className = "" }: { label: string; classNa
       let lookX = 0;
       let lookY = 0;
       const start = performance.now();
+      let baseZ = 9.6;
+      // L'intro (zoom, liens qui apparaissent, chemin qui se trace) démarre quand le splash se replie.
+      let introStart = 0;
+      const routeCount = routeGeometry.index ? routeGeometry.index.count : 0;
+      const ease = (x: number) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
 
       const draw = (time: number) => {
         const t = (time - start) / 1000;
         const still = motion.matches;
+        if (!introStart && document.documentElement.dataset.splash) introStart = time + (document.documentElement.dataset.splash === "done" ? 250 : 0);
+        const intro = still ? 99 : introStart ? (time - introStart) / 1000 : -1;
+        const zoom = ease(intro / 2);
+        camera.position.z = baseZ + (1 - zoom) * 16;
+        edgeMaterial.opacity = 0.7 * ease(intro / 1.6);
+        orbitMaterial.opacity = 0.5 * ease((intro - 0.8) / 1.2);
+        routeGeometry.setDrawRange(0, Math.floor(routeCount * ease((intro - 0.7) / 1.5) / 3) * 3);
         lookX += (pointerX - lookX) * 0.05;
         lookY += (pointerY - lookY) * 0.05;
         // Balancement plutôt qu'une rotation complète : le parcours reste face au visiteur.
-        world.rotation.y = (still ? 0 : Math.sin(t * 0.16) * 0.55) + lookX * 0.6;
-        world.rotation.x = 0.18 + lookY * 0.35;
-        packet.position.copy(curve.getPointAt(still ? 0.62 : (t * 0.11) % 1));
+        world.rotation.y = (still ? 0 : Math.sin(t * 0.3) * 0.6 + (1 - zoom) * -2.4) + lookX * 0.8;
+        world.rotation.x = 0.18 + lookY * 0.45;
+        nodeMaterial.size = still ? 0.06 : 0.06 + Math.sin(t * 2.2) * 0.012;
+        const routeShown = intro > 2.2;
+        packets.forEach((mesh, index) => {
+          mesh.visible = routeShown;
+          mesh.position.copy(curve.getPointAt(still ? 0.62 : (t * 0.16 + index / 3) % 1));
+        });
+        orbits.forEach(({ spinner, speed }) => { spinner.rotation.z = still ? 0 : t * speed; });
         const pulse = still ? 1 : 1 + ((t * 0.8) % 1) * 1.6;
         ring.scale.setScalar(pulse);
         ringMaterial.opacity = still ? 0.9 : 1 - ((t * 0.8) % 1);
@@ -171,7 +219,7 @@ export function NetworkScene({ label, className = "" }: { label: string; classNa
         renderer.setSize(width, height, false);
         camera.aspect = width / height;
         // Sur un écran étroit, la caméra recule pour que la sphère tienne en entier.
-        camera.position.z = width / height < 0.9 ? 11.5 : 9.6;
+        baseZ = width / height < 0.9 ? 12.5 : 10.2;
         camera.updateProjectionMatrix();
         redraw();
       };
@@ -215,7 +263,7 @@ export function NetworkScene({ label, className = "" }: { label: string; classNa
           const mesh = object as InstanceType<typeof THREE.Mesh>;
           mesh.geometry?.dispose();
         });
-        [edgeMaterial, nodeMaterial, routeMaterial, lastMaterial, ringMaterial].forEach(material => material.dispose());
+        [edgeMaterial, nodeMaterial, routeMaterial, lastMaterial, ringMaterial, orbitMaterial, satelliteMaterial].forEach(material => material.dispose());
         renderer.dispose();
         canvas.remove();
       };

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { pick } from "@/i18n/config";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
@@ -7,6 +8,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { ContactForm } from "@/components/contact-form";
 import { NetworkScene } from "@/components/network-scene";
 import { Tilt } from "@/components/tilt";
+import { CountUp } from "@/components/motion-text";
 
 /** Niveau d'une compétence en pastilles : ●●○ pour 2 sur 3. */
 const levelDots = (level: number) => "●".repeat(level) + "○".repeat(3 - level);
@@ -30,6 +32,8 @@ export default async function Home() {
     period: pick(item.period, locale),
   }));
 
+  const stack = [...new Set(skills.flatMap(category => category.skills.map(skill => skill.name)))];
+
   const stats = [
     { value: dict.stats.degrees, label: dict.stats.degreesLabel },
     { value: String(projects.length), label: dict.stats.projectsLabel },
@@ -40,12 +44,16 @@ export default async function Home() {
     <>
       {/* ── Héros ─────────── */}
       <section className="container-site grid items-center gap-10 pt-12 pb-16 md:pt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-6" aria-labelledby="hero-title">
-        <div className="rise">
-          <p className="mono flex items-center gap-2.5 text-[13.5px] text-ok"><span className="dot-live" aria-hidden="true" />{ui.available} · {pick(profile.availability, locale)}</p>
-          <h1 id="hero-title" className="pop-title mt-7 text-[clamp(3.2rem,7.4vw,6rem)]">{profile.display_name}</h1>
-          <p className="mono mt-5 text-[14px] text-muted">{pick(profile.role, locale)}</p>
-          <p className="mt-6 max-w-[32ch] text-[clamp(1.2rem,1.8vw,1.45rem)] leading-snug text-foreground/85">{pick(profile.headline, locale)}</p>
-          <div className="mt-9 flex flex-wrap gap-3">
+        <div>
+          <p className="hero-in mono flex items-center gap-2.5 text-[13.5px] text-ok"><span className="dot-live animate-pulse" aria-hidden="true" />{ui.available} · {pick(profile.availability, locale)}</p>
+          <h1 id="hero-title" className="pop-title mt-7 text-[clamp(3.2rem,7.4vw,6rem)]">
+            {profile.display_name.split(" ").map((word, index) => (
+              <Fragment key={`${word}-${index}`}><span className="hero-mask"><span className="hero-word" style={{ ["--d" as string]: index }}>{word}</span></span>{" "}</Fragment>
+            ))}
+          </h1>
+          <p className="hero-in mono mt-5 text-[14px] text-muted" style={{ ["--d" as string]: 3 }}>{pick(profile.role, locale)}</p>
+          <p className="hero-in mt-6 max-w-[32ch] text-[clamp(1.2rem,1.8vw,1.45rem)] leading-snug text-foreground/85" style={{ ["--d" as string]: 4 }}>{pick(profile.headline, locale)}</p>
+          <div className="hero-in mt-9 flex flex-wrap gap-3" style={{ ["--d" as string]: 5 }}>
             <Link href={`/${locale}/projects`} className="btn btn-ink">{dict.hero.primary}</Link>
             {cvUrl && <a href={cvUrl} target="_blank" rel="noreferrer" className="btn btn-secondary">{dict.hero.cv} ↓</a>}
           </div>
@@ -54,7 +62,7 @@ export default async function Home() {
         <div className="relative min-h-[420px] lg:min-h-[560px]">
           <NetworkScene label={ui.scene} className="absolute inset-0" />
           {/* Le traceroute, posé sur la scène */}
-          <div className="terminal absolute bottom-0 left-0 w-[min(100%,320px)] bg-panel/90 backdrop-blur-sm lg:left-4">
+          <div className="hero-in terminal absolute bottom-0 left-0 w-[min(100%,320px)] bg-panel/90 backdrop-blur-sm lg:left-4" style={{ ["--d" as string]: 8 }}>
             <div className="terminal-bar"><span>$ {ui.traceroute}</span><span>{hops.length + 1} {ui.hops}</span></div>
             <ol className="grid gap-1 px-[18px] pt-3 pb-4">
               {hops.map((hop, index) => (
@@ -77,13 +85,26 @@ export default async function Home() {
       <section className="container-site" aria-label={locale === "fr" ? "En chiffres" : "Key figures"}>
         <dl className="grid grid-cols-3 border-y border-border">
           {stats.map((stat, index) => (
-            <div key={stat.label} className={`flex flex-col-reverse py-6 ${index ? "border-l border-border pl-4 sm:pl-8" : ""}`}>
+            <div key={stat.label} className={`flex flex-col-reverse justify-end py-6 ${index ? "border-l border-border pl-4 sm:pl-8" : ""}`}>
               <dt className="mono text-[12.5px] text-muted">{stat.label}</dt>
-              <dd className="display text-[clamp(1.8rem,3.6vw,2.6rem)]">{stat.value}</dd>
+              <dd className="display text-[clamp(1.8rem,3.6vw,2.6rem)]"><CountUp value={stat.value} /></dd>
             </div>
           ))}
         </dl>
       </section>
+
+      {/* ── Bandeau de la stack ─────────── */}
+      {stack.length > 0 && (
+        <section className="marquee mt-10 overflow-hidden py-2" aria-label={ui.marquee}>
+          <ul className="marquee-track">
+            {[...stack, ...stack].map((name, index) => (
+              <li key={`${name}-${index}`} aria-hidden={index >= stack.length || undefined} className="mono flex items-center gap-8 pr-8 text-[clamp(1.1rem,2vw,1.5rem)] whitespace-nowrap text-muted">
+                {name}<span aria-hidden="true" className="text-accent">/</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* ── 01 Projets phares ─────────── */}
       {featured.length > 0 && (
