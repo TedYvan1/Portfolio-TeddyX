@@ -1,7 +1,9 @@
-import { Bangers, Comic_Neue } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
-// Lettrage de BD : Bangers pour les titres et les onomatopées, Comic Neue pour les bulles et le texte.
-const bangers = Bangers({ variable: "--font-display", subsets: ["latin"], weight: "400" });
-const comic = Comic_Neue({ variable: "--font-body", subsets: ["latin"], weight: ["400", "700"] });
+// Direction « Trace réseau » : Space Grotesk pour les titres, Inter pour le texte,
+// JetBrains Mono pour les détails techniques (libellés, dates, stack, statuts).
+const spaceGrotesk = Space_Grotesk({ variable: "--font-display", subsets: ["latin"], weight: ["500", "700"] });
+const inter = Inter({ variable: "--font-body", subsets: ["latin"], weight: ["400", "500", "600"] });
+const jetbrains = JetBrains_Mono({ variable: "--font-code", subsets: ["latin"], weight: ["400", "500"] });
 
-export const fontVariables = `${bangers.variable} ${comic.variable}`;
+export const fontVariables = `${spaceGrotesk.variable} ${inter.variable} ${jetbrains.variable}`;
