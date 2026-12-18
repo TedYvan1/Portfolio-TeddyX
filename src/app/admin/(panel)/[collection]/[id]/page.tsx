@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AdminTitle } from "@/components/admin/admin-title";
 import { ConfirmButton } from "@/components/admin/confirm-button";
 import { RecordForm } from "@/components/admin/record-form";
 import { requireAdmin } from "@/lib/admin/auth";
@@ -32,20 +33,20 @@ export default async function EditRecordPage({ params, searchParams }: PageProps
   const title = rowTitle(collection, row);
 
   return (
-    <div className="max-w-4xl">
-      <Link href={`/admin/${collection.key}`} className="tag hover:text-foreground">← {collection.label}</Link>
-      <div className="mt-3 mb-10 flex flex-wrap items-end justify-between gap-4">
-        <h1 className="text-3xl font-bold tracking-tight">{title}</h1>
-        {publicPath && <Link href={publicPath} target="_blank" className="link-underline text-sm">Voir sur le site ↗</Link>}
-      </div>
-      {cree && <p role="status" className="mb-8 border-l-2 border-skill pl-4 text-sm">C&apos;est créé. Tu peux continuer à compléter la fiche.</p>}
+    <div className="max-w-5xl">
+      <AdminTitle
+        title={title}
+        back={{ href: `/admin/${collection.key}`, label: collection.label }}
+        actions={publicPath && <Link href={publicPath} target="_blank" className="btn btn-secondary">Voir sur le site ↗</Link>}
+      />
+      {cree && <p role="status" className="mono mb-8 flex items-center gap-3 bg-accent px-4 py-3 text-[12.5px] text-accent-foreground uppercase"><span aria-hidden="true">✓</span>C&apos;est créé. Tu peux continuer à compléter la fiche.</p>}
 
       <RecordForm fields={collection.fields} values={row} references={references} action={saveRecord.bind(null, collection.key, id)} />
 
-      <section className="mt-16 border-t border-border pt-6" aria-labelledby="danger-title">
-        <h2 id="danger-title" className="text-sm font-semibold">Supprimer</h2>
-        <p className="mt-1 text-sm text-muted">Définitif : l&apos;élément et ses fichiers sont effacés.</p>
-        <form action={deleteRecord.bind(null, collection.key, id)} className="mt-4">
+      <section className="mt-16 border-2 border-danger" aria-labelledby="danger-title">
+        <h2 id="danger-title" className="mono bg-danger px-4 py-2.5 text-[12.5px] font-medium tracking-normal text-white uppercase">Zone dangereuse</h2>
+        <p className="px-4 pt-4 text-[15px] text-muted">Définitif : l&apos;élément et ses fichiers sont effacés.</p>
+        <form action={deleteRecord.bind(null, collection.key, id)} className="p-4">
           <ConfirmButton message={`Supprimer « ${title} » ? Cette action est définitive.`}>Supprimer définitivement</ConfirmButton>
         </form>
       </section>

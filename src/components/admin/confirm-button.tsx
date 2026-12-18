@@ -12,7 +12,7 @@ export function ConfirmButton({ message, children }: { message: string; children
       onClick={event => {
         if (!window.confirm(message)) event.preventDefault();
       }}
-      className="btn border border-danger/50 text-danger hover:bg-danger/10 disabled:opacity-60"
+      className="btn btn-danger"
     >
       {pending ? "Suppression…" : children}
     </button>

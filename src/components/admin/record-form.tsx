@@ -49,10 +49,10 @@ export function RecordForm({
       }}
     >
       {state.status === "error" && (
-        <div ref={summaryRef} tabIndex={-1} role="alert" className="border-l-2 border-danger pl-4 text-sm text-danger outline-none">
-          <p className="font-semibold">{state.message}</p>
+        <div ref={summaryRef} tabIndex={-1} role="alert" className="border-2 border-danger text-sm text-danger outline-none">
+          <p className="mono bg-danger px-4 py-2 text-[12.5px] text-white uppercase">{state.message}</p>
           {Object.keys(errors).length > 0 && (
-            <ul className="mt-2 grid gap-1">
+            <ul className="grid gap-1 px-4 py-3">
               {Object.entries(errors).map(([name, message]) => (
                 <li key={name}>
                   <a href={`#field-${name}`} className="underline">{fields.find(field => field.name === name)?.label ?? name}</a> : {message}
@@ -67,12 +67,12 @@ export function RecordForm({
         <FieldInput key={field.name} field={field} value={values[field.name]} error={errors[field.name]} options={references[field.name]} onUploading={delta => setUploading(count => count + delta)} />
       ))}
 
-      <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-4 border-t border-border bg-background px-4 py-4 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
-        <button type="submit" className="btn btn-primary disabled:opacity-60" disabled={pending || uploading > 0}>
+      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-4 border-t-2 border-ink bg-page px-4 py-4 sm:-mx-8 sm:px-8 lg:-mx-14 lg:px-14">
+        <button type="submit" className="btn btn-primary" disabled={pending || uploading > 0}>
           {pending ? "Enregistrement…" : uploading > 0 ? "Envoi des fichiers…" : submitLabel}
         </button>
-        <p role="status" className="text-sm text-muted">
-          {state.status === "saved" && !pending ? `Enregistré à ${new Date(state.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} — le site est à jour.` : ""}
+        <p role="status" className="mono text-[12.5px] text-ok uppercase">
+          {state.status === "saved" && !pending ? `✓ Enregistré à ${new Date(state.at).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} — le site est à jour.` : ""}
         </p>
       </div>
     </form>
@@ -86,15 +86,15 @@ function FieldInput({ field, value, error, options, onUploading }: { field: Fiel
   const hint = "hint" in field ? field.hint : undefined;
 
   const label = (
-    <span className="text-sm font-semibold">
+    <span className="mono text-[13px] font-medium uppercase">
       {field.label}
-      {required && <span aria-hidden="true" className="text-contact"> *</span>}
+      {required && <span aria-hidden="true" className="text-accent"> *</span>}
     </span>
   );
   const footer = (
     <>
-      {hint && <p id={`${id}-hint`} className="text-[13px] text-muted">{hint}</p>}
-      {error && <p id={`${id}-error`} className="text-[13px] text-danger">{error}</p>}
+      {hint && <p id={`${id}-hint`} className="text-[14px] text-muted">{hint}</p>}
+      {error && <p id={`${id}-error`} className="mono text-[12.5px] text-danger uppercase">{error}</p>}
     </>
   );
 
@@ -103,10 +103,10 @@ function FieldInput({ field, value, error, options, onUploading }: { field: Fiel
     return (
       <fieldset id={id} className="field gap-2" aria-describedby={describedBy}>
         <legend className="mb-2">{label}</legend>
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           {(["fr", "en"] as const).map(locale => (
             <label key={locale} className="grid gap-1">
-              <span className="tag uppercase">{locale === "fr" ? "Français" : "English"}</span>
+              <span className="mono w-fit bg-ink px-2 py-0.5 text-[11px] text-page uppercase">{locale === "fr" ? "FR · Français" : "EN · English"}</span>
               <Control name={`${field.name}.${locale}`} defaultValue={localized(value, locale)} maxLength={field.max} rows={field.multiline ? field.rows ?? 4 : undefined} lang={locale} aria-invalid={Boolean(error)} />
             </label>
           ))}
@@ -118,11 +118,11 @@ function FieldInput({ field, value, error, options, onUploading }: { field: Fiel
 
   if (field.type === "boolean") {
     return (
-      <div className="flex items-start gap-3">
-        <input id={id} name={field.name} type="checkbox" defaultChecked={Boolean(value)} className="mt-1 h-4 w-4 accent-(--accent)" aria-describedby={field.hint ? `${id}-hint` : undefined} />
+      <div className="flex items-start gap-3 border-2 border-ink p-4">
+        <input id={id} name={field.name} type="checkbox" defaultChecked={Boolean(value)} className="mt-0.5 h-5 w-5 shrink-0 accent-(--accent)" aria-describedby={field.hint ? `${id}-hint` : undefined} />
         <div className="grid gap-1">
-          <label htmlFor={id} className="text-sm font-semibold">{field.label}</label>
-          {field.hint && <p id={`${id}-hint`} className="text-[13px] text-muted">{field.hint}</p>}
+          <label htmlFor={id} className="mono text-[13px] font-medium uppercase">{field.label}</label>
+          {field.hint && <p id={`${id}-hint`} className="text-[14px] text-muted">{field.hint}</p>}
         </div>
       </div>
     );
