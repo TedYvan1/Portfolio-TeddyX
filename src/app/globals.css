@@ -189,19 +189,19 @@
    ───────────────────────────────────────────────────────────── */
 .splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--page); cursor: pointer; }
 :root[data-splash="skip"] .splash { display: none; }
-:root[data-splash="done"] .splash { animation: splash-out 0.75s cubic-bezier(0.76, 0, 0.24, 1) forwards; pointer-events: none; }
+:root[data-splash="done"] .splash { animation: splash-out 0.55s cubic-bezier(0.76, 0, 0.24, 1) forwards; pointer-events: none; }
 :root:not([data-splash]) body { overflow: hidden; }
 @keyframes splash-out { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
-.splash-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(circle at center, #000, transparent 70%); animation: splash-grid 3.2s linear both; }
+.splash-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(circle at center, #000, transparent 70%); animation: splash-grid 1.9s linear both; }
 @keyframes splash-grid { from { opacity: 0; background-position: 0 0; } 20% { opacity: 1; } to { background-position: 0 96px; } }
-.splash-cmd { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: calc(var(--chars) * 1ch); animation: splash-type 0.8s steps(var(--chars)) 0.15s both; }
+.splash-cmd { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: calc(var(--chars) * 1ch); animation: splash-type 0.5s steps(var(--chars)) 0.1s both; }
 @keyframes splash-type { from { width: 0; } }
-.splash-line { animation: splash-line 0.3s var(--ease-out) both; animation-delay: calc(1s + var(--i) * 0.28s); }
-.splash-ok { animation: splash-line 0.2s var(--ease-out) both; animation-delay: calc(1.18s + var(--i) * 0.28s); }
+.splash-line { animation: splash-line 0.3s var(--ease-out) both; animation-delay: calc(0.6s + var(--i) * 0.14s); }
+.splash-ok { animation: splash-line 0.2s var(--ease-out) both; animation-delay: calc(0.7s + var(--i) * 0.14s); }
 @keyframes splash-line { from { opacity: 0; transform: translateX(-8px); } }
-.splash-bar { transform-origin: left; animation: splash-bar 0.6s cubic-bezier(0.6, 0, 0.2, 1) 1.9s both; }
+.splash-bar { transform-origin: left; animation: splash-bar 0.4s cubic-bezier(0.6, 0, 0.2, 1) 1.05s both; }
 @keyframes splash-bar { from { transform: scaleX(0); } }
-.splash-name { animation: splash-name 0.6s var(--ease-out) 2.45s both; }
+.splash-name { animation: splash-name 0.4s var(--ease-out) 1.3s both; }
 @keyframes splash-name { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }
 .splash-caret { animation: blink 0.9s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -252,13 +252,13 @@
 /* ─────────────────────────────────────────────────────────────
    Splash de projet : écran bleu, numéro et titre, puis repli vers le haut (≈ 1,3 s).
    ───────────────────────────────────────────────────────────── */
-.psplash { position: fixed; inset: 0; z-index: 90; display: grid; align-items: center; background: var(--accent); color: var(--on-accent); pointer-events: none; animation: psplash-out 0.6s cubic-bezier(0.76, 0, 0.24, 1) 0.95s forwards; }
+.psplash { position: fixed; inset: 0; z-index: 90; display: grid; align-items: center; background: var(--accent); color: var(--on-accent); pointer-events: none; animation: psplash-out 0.45s cubic-bezier(0.76, 0, 0.24, 1) 0.6s forwards; }
 @keyframes psplash-out { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
 .psplash-meta { animation: psplash-rise 0.4s var(--ease-out) both; }
-.psplash-title { animation: psplash-title 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+.psplash-title { animation: psplash-title 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.03s both; }
 @keyframes psplash-title { from { opacity: 0; transform: translateY(40%) skewY(4deg); } }
 @keyframes psplash-rise { from { opacity: 0; transform: translateY(10px); } }
-.psplash-bar { transform-origin: left; animation: psplash-bar 0.75s cubic-bezier(0.6, 0, 0.2, 1) 0.15s both; }
+.psplash-bar { transform-origin: left; animation: psplash-bar 0.45s cubic-bezier(0.6, 0, 0.2, 1) 0.1s both; }
 @keyframes psplash-bar { from { transform: scaleX(0); } }
 /* Pendant le splash d'accueil (première visite), il est inutile : on le masque. */
 :root:not([data-splash]) .psplash { display: none; }

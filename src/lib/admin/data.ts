@@ -13,14 +13,16 @@ export function rowTitle(collection: Collection, row: Record<string, unknown>) {
 /** Choix proposés pour les champs « reference » (ex. : la catégorie d'une compétence). */
 export async function loadReferences({ supabase }: AdminContext, collection: Collection) {
   const references: Record<string, { value: string; label: string }[]> = {};
-  for (const field of collection.fields) {
-    if (field.type !== "reference") continue;
-    const { data } = await supabase.from(field.table).select(`id, ${field.labelColumn}`).order("sort_order");
+  // Toutes les listes en parallèle : un seul aller-retour au lieu d'un par champ.
+  const fields = collection.fields.filter(field => field.type === "reference");
+  const results = await Promise.all(fields.map(field => supabase.from(field.table).select(`id, ${field.labelColumn}`).order("sort_order")));
+  fields.forEach((field, index) => {
+    const { data } = results[index];
     references[field.name] = (data ?? []).map(row => {
       const record = row as unknown as Record<string, unknown>;
       const label = record[field.labelColumn];
       return { value: String(record.id), label: field.localizedLabel ? pick(label as { fr?: string; en?: string }, "fr") : String(label) };
     });
-  }
+  });
   return references;
 }

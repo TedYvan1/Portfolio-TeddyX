@@ -20,7 +20,15 @@ export function NetworkScene({ label, className = "" }: { label: string; classNa
     let disposed = false;
     let cleanup = () => {};
 
-    import("three").then(THREE => {
+    // three.js (~150 ko) ne se télécharge que lorsque la scène approche de l'écran.
+    const near = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      near.disconnect();
+      start();
+    }, { rootMargin: "600px 0px" });
+    near.observe(el);
+
+    const start = () => import("three").then(THREE => {
       if (disposed) return;
       let renderer: InstanceType<typeof THREE.WebGLRenderer>;
       try {
@@ -28,7 +36,7 @@ export function NetworkScene({ label, className = "" }: { label: string; classNa
       } catch {
         return;
       }
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       const canvas = renderer.domElement;
       canvas.style.width = "100%";
       canvas.style.height = "100%";
@@ -271,6 +279,7 @@ export function NetworkScene({ label, className = "" }: { label: string; classNa
 
     return () => {
       disposed = true;
+      near.disconnect();
       cleanup();
     };
   }, []);

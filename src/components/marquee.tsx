@@ -24,6 +24,7 @@ export function Marquee({ items, label }: { items: string[]; label: string }) {
     let skew = 0;
     let frame = 0;
     let visible = false;
+    const applied = { rate: 1, skew: "0.00" };
 
     const tick = () => {
       frame = 0;
@@ -31,10 +32,16 @@ export function Marquee({ items, label }: { items: string[]; label: string }) {
       last = window.scrollY;
       if (Math.abs(velocity) > 0.5) direction = velocity > 0 ? 1 : -1;
       speed += (1 + Math.min(Math.abs(velocity) * 0.18, 7) - speed) * 0.08;
-      animation.playbackRate = speed * direction;
       skew += (Math.max(-10, Math.min(10, velocity * 0.35)) - skew) * 0.12;
-      wrapper.style.transform = `skewY(${(-skew * 0.25).toFixed(2)}deg)`;
-      el.style.setProperty("--skew", `${(-skew).toFixed(2)}deg`);
+      // N'écrire dans le DOM que si quelque chose a bougé : au repos, aucun recalcul de style à chaque image.
+      const rate = Math.round(speed * direction * 100) / 100;
+      const skewText = (-skew).toFixed(2);
+      if (rate !== applied.rate) { animation.playbackRate = rate; applied.rate = rate; }
+      if (skewText !== applied.skew) {
+        applied.skew = skewText;
+        wrapper.style.transform = `skewY(${(-skew * 0.25).toFixed(2)}deg)`;
+        el.style.setProperty("--skew", `${skewText}deg`);
+      }
       if (visible) frame = requestAnimationFrame(tick);
     };
 

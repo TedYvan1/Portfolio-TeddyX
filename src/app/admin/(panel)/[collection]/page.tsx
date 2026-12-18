@@ -19,12 +19,14 @@ export default async function CollectionPage({ params }: PageProps<"/admin/[coll
 
   let query = admin.supabase.from(collection.table).select("*");
   if (collection.groupBy) query = query.order(collection.groupBy);
-  const { data, error } = await query.order("sort_order").order("id");
+  const [{ data, error }, references] = await Promise.all([
+    query.order("sort_order").order("id"),
+    collection.groupBy ? loadReferences(admin, collection) : Promise.resolve({} as Awaited<ReturnType<typeof loadReferences>>),
+  ]);
   if (error) throw new Error(`Lecture impossible : ${error.message}`);
   const rows = (data ?? []) as Record<string, unknown>[];
 
   // Regroupement (compétences par catégorie), dans l'ordre des catégories.
-  const references = collection.groupBy ? await loadReferences(admin, collection) : {};
   const groupOptions = collection.groupBy ? references[collection.groupBy] ?? [] : [];
   const groups = collection.groupBy
     ? groupOptions.map(option => ({ title: option.label, rows: rows.filter(row => row[collection.groupBy!] === option.value) }))
