@@ -32,11 +32,19 @@ export default async function Home() {
     { value: String(certifications.length).padStart(2, "0"), label: dict.stats.certificationsLabel },
   ];
 
-  // Parcours en une liste datée : formations puis certifications.
-  const timeline = [
-    ...educations.map(item => ({ when: pick(item.period, locale), what: pick(item.title, locale), where: `${item.institution}${item.location ? `, ${item.location}` : ""}` })),
-    ...certifications.map(item => ({ when: item.year ? String(item.year) : "—", what: pick(item.title, locale), where: item.issuer })),
-  ];
+  // Parcours en deux listes datées bien séparées : le cursus académique, puis les certifications.
+  const timelines = [
+    {
+      id: "education",
+      title: dict.journey.education,
+      items: educations.map(item => ({ when: pick(item.period, locale), what: pick(item.title, locale), where: `${item.institution}${item.location ? `, ${item.location}` : ""}`, url: null as string | null })),
+    },
+    {
+      id: "certifications",
+      title: dict.journey.certifications,
+      items: certifications.map(item => ({ when: item.year ? String(item.year) : "—", what: pick(item.title, locale), where: `${item.issuer} · ${pick(item.kind, locale)}`, url: item.url })),
+    },
+  ].filter(list => list.items.length > 0);
 
   const socials = [
     { label: "GitHub", href: profile.github_url },
@@ -150,14 +158,27 @@ export default async function Home() {
               <Link href={`/${locale}/labs`} className="btn btn-secondary">{dict.labs.eyebrow} →</Link>
             </div>
           </div>
-          <ol className="depth-in border-t-2 border-ink">
-            {timeline.map(item => (
-              <li key={`${item.when}-${item.what}`} className="mono grid gap-x-5 gap-y-1 border-b border-ink py-4 text-[14.5px] sm:grid-cols-[120px_minmax(0,1fr)]">
-                <span className="text-accent uppercase">{item.when}</span>
-                <span>{item.what} <span className="text-muted">— {item.where}</span></span>
-              </li>
+          <div className="grid gap-10">
+            {timelines.map(list => (
+              <div key={list.id} className="depth-in">
+                <h3 id={`home-${list.id}`} className="mono flex items-center justify-between bg-ink px-4 py-2.5 text-[13px] font-medium tracking-normal text-page uppercase">
+                  <span>{list.title}</span>
+                  <span>{String(list.items.length).padStart(2, "0")}</span>
+                </h3>
+                <ol aria-labelledby={`home-${list.id}`} className="border-x-2 border-ink">
+                  {list.items.map(item => (
+                    <li key={`${item.when}-${item.what}`} className="mono grid gap-x-5 gap-y-1 border-b-2 border-ink px-4 py-4 text-[14.5px] sm:grid-cols-[110px_minmax(0,1fr)]">
+                      <span className="text-accent uppercase">{item.when}</span>
+                      <span>
+                        {item.url ? <a href={item.url} target="_blank" rel="noreferrer" className="link-underline">{item.what} ↗</a> : item.what}
+                        <span className="block text-muted">{item.where}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 

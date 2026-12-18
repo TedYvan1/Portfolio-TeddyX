@@ -9,6 +9,7 @@ import { getContent, mediaUrl } from "@/lib/content";
 import { fallbackContent } from "@/lib/fallback-content";
 import { ProjectCover, ProjectStatus } from "@/components/project-card";
 import { Tilt } from "@/components/tilt";
+import { ProjectSplash } from "@/components/project-splash";
 
 // Avec Cache Components, il faut au moins un paramètre connu au build : les slugs publiés, sinon ceux du contenu de secours.
 export async function generateStaticParams() {
@@ -54,6 +55,8 @@ export default async function ProjectPage({ params }: PageProps<"/[lang]/project
 
   return (
     <article className="container-site py-12 md:py-16">
+      {/* Nouveau projet = nouvel élément (clé) = le splash rejoue. */}
+      <ProjectSplash key={project.slug} number={`/${String(index + 1).padStart(2, "0")}`} title={pick(project.title, locale)} meta={[project.category, project.year, project.tech.slice(0, 3).join(" · ")].filter(Boolean).join(" — ")} />
       <Link href={`/${locale}/projects`} className="mono inline-flex min-h-11 items-center text-[13px] text-muted hover:text-foreground">← {t.back}</Link>
 
       <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
