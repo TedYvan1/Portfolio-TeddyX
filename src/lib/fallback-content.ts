@@ -83,6 +83,74 @@ export const fallbackContent: SiteContent = {
       status: "done", year: 2026, featured: true,
     },
     {
+      slug: "s-clean",
+      title: { fr: "S'Clean", en: "S'Clean" },
+      summary: {
+        fr: "Plateforme SaaS de réservation : parcours client en six étapes et back-office complet, avec contrôle des conflits de créneaux côté serveur.",
+        en: "A booking SaaS platform: a six-step customer flow and a full back office, with server-side slot-conflict checks.",
+      },
+      context: {
+        fr: "Prototype fonctionnel d'une plateforme de réservation de services. Le client choisit une formule, son véhicule, une date, un créneau et une adresse, puis confirme. Le back-office regroupe tableau de bord, calendrier, réservations, clients, véhicules, prestations, disponibilités, zones et notifications.\n\nAvant de confirmer, le serveur vérifie les horaires, la durée, les rendez-vous existants et le temps de déplacement entre deux interventions ; un index unique en base empêche les doublons exacts. L'espace client ne renvoie que les réservations de l'utilisateur connecté : le serveur ne fait jamais confiance à un identifiant envoyé par le navigateur.",
+        en: "A working prototype of a service booking platform. Customers pick a package, their vehicle, a date, a time slot and an address, then confirm. The back office covers a dashboard, calendar, bookings, customers, vehicles, services, availability, zones and notifications.\n\nBefore confirming, the server checks opening hours, duration, existing appointments and travel time between jobs; a unique database index prevents exact duplicates. The customer area only returns the signed-in user's bookings: the server never trusts an ID sent by the browser.",
+      },
+      my_role: {}, challenges: {}, solution: {}, results: {},
+      category: "Full-Stack",
+      tech: ["React", "TypeScript", "Express", "tRPC", "Drizzle", "Supabase"],
+      cover_path: null, gallery: [], github_url: "https://github.com/TedYvan1/S-clean", live_url: null,
+      status: "in_progress", year: 2026, featured: true,
+    },
+    {
+      slug: "choptaresi",
+      title: { fr: "ChopTaResi", en: "ChopTaResi" },
+      summary: {
+        fr: "Application de gestion locative : résidences, appartements, locataires, paiements, charges, alertes et statistiques.",
+        en: "A rental management app: residences, apartments, tenants, payments, charges, alerts and statistics.",
+      },
+      context: {
+        fr: "Application web pour gérer des résidences : appartements, locataires, paiements, charges, alertes et statistiques, avec un tableau de bord.\n\nL'interface est en HTML, CSS et JavaScript. Une API REST en Node.js et Express, adossée à MySQL, gère les données ; l'authentification repose sur des mots de passe hachés (bcrypt) et des jetons JWT.",
+        en: "A web app to manage residences: apartments, tenants, payments, charges, alerts and statistics, with a dashboard.\n\nThe interface is built in HTML, CSS and JavaScript. A REST API in Node.js and Express, backed by MySQL, handles the data; authentication relies on hashed passwords (bcrypt) and JWTs.",
+      },
+      my_role: {}, challenges: {}, solution: {}, results: {},
+      category: "Full-Stack",
+      tech: ["HTML5", "CSS3", "JavaScript", "Node.js", "Express", "MySQL", "JWT"],
+      cover_path: null, gallery: [], github_url: "https://github.com/TedYvan1/ChopTaResiCI", live_url: "https://tedyvan1.github.io/ChopTaResiCI/",
+      status: "done", year: 2026, featured: false,
+    },
+    {
+      slug: "mml-shop",
+      title: { fr: "MML Shop", en: "MML Shop" },
+      summary: {
+        fr: "Boutique e-commerce avec catalogue, collections et espace d'administration.",
+        en: "An e-commerce store with a catalog, collections and an admin area.",
+      },
+      context: {
+        fr: "Boutique en ligne : page d'accueil, catalogue, collections, page « À propos » et espace d'administration pour gérer les produits. Interface en React et TypeScript avec Tailwind CSS, données dans Supabase.",
+        en: "An online store: home page, catalog, collections, an About page and an admin area to manage products. Interface in React and TypeScript with Tailwind CSS, data in Supabase.",
+      },
+      my_role: {}, challenges: {}, solution: {}, results: {},
+      category: "Web",
+      tech: ["React", "TypeScript", "Tailwind CSS", "Supabase"],
+      cover_path: null, gallery: [], github_url: "https://github.com/TedYvan1/mml_final", live_url: null,
+      status: "done", year: 2026, featured: false,
+    },
+    {
+      slug: "siyo",
+      title: { fr: "SIYO — refonte de site vitrine", en: "SIYO — website redesign" },
+      summary: {
+        fr: "Proposition de refonte du site d'une entreprise d'hydraulique et de BTP, avec un décor 3D en WebGL, sans framework.",
+        en: "A redesign proposal for a water engineering and construction company's website, with a WebGL 3D backdrop and no framework.",
+      },
+      context: {
+        fr: "Proposition de refonte du site de SIYO, entreprise d'hydraulique et de BTP : pages services (eau potable, forage, assainissement, construction, réhabilitation, VRD), présentation et contact.\n\nSite statique en HTML, CSS et JavaScript, sans framework ni dépendance à installer, avec un décor 3D en WebGL.",
+        en: "A redesign proposal for SIYO, a water engineering and construction company: service pages (drinking water, drilling, sanitation, construction, renovation, utilities), about and contact.\n\nA static site in HTML, CSS and JavaScript, with no framework or dependencies to install, and a WebGL 3D backdrop.",
+      },
+      my_role: {}, challenges: {}, solution: {}, results: {},
+      category: "Web",
+      tech: ["HTML5", "CSS3", "JavaScript", "WebGL"],
+      cover_path: null, gallery: [], github_url: "https://github.com/TedYvan1/NewSIYO", live_url: null,
+      status: "done", year: 2026, featured: false,
+    },
+    {
       slug: "portfolio",
       title: { fr: "Ce portfolio", en: "This portfolio" },
       summary: {
@@ -96,24 +164,44 @@ export const fallbackContent: SiteContent = {
       my_role: {}, challenges: {}, solution: {}, results: {},
       category: "Full-Stack",
       tech: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
-      cover_path: null, gallery: [], github_url: "https://github.com/TedYvan1/Portfolio-TeddyX", live_url: null,
+      cover_path: null, gallery: [], github_url: "https://github.com/TedYvan1/Portfolio-TeddyX", live_url: "https://portfolio-teddy-x.vercel.app",
       status: "in_progress", year: 2026, featured: false,
     },
   ],
-  labs: [],
+  labs: [
+    {
+      slug: "reseau-entreprise-segmente",
+      title: { fr: "Réseau d'entreprise segmenté et sécurisé", en: "A segmented, secured company network" },
+      summary: {
+        fr: "Réseau de quatre départements : VLAN, routage inter-VLAN (Router-on-a-Stick), DHCP, SSH v2 et ACL, testé et documenté.",
+        en: "A four-department network: VLANs, inter-VLAN routing (router-on-a-stick), DHCP, SSH v2 and ACLs, tested and documented.",
+      },
+      body: {
+        fr: "Conception, configuration, sécurisation et dépannage du réseau local d'une entreprise de quatre départements, sous Cisco Packet Tracer.\n\nChaque département a son VLAN. Un routeur Cisco 2911 assure le routage inter-VLAN en Router-on-a-Stick (sous-interfaces 802.1Q) et distribue les adresses par DHCP (pools, plages exclues). Le commutateur Cisco 2960 relie les postes en ports access et le routeur par un trunk.\n\nSécurisation : enable secret, comptes locaux, accès distant en SSH v2 seulement et restreint par ACL, ports inutilisés désactivés et placés dans un VLAN parking, VLAN natif changé, DTP coupé, bannière légale.\n\nValidation par les commandes show et par des tests positifs et négatifs ; les incidents rencontrés et leur résolution sont documentés.",
+        en: "Design, configuration, hardening and troubleshooting of the local network of a four-department company, in Cisco Packet Tracer.\n\nEach department has its own VLAN. A Cisco 2911 router handles inter-VLAN routing as a router-on-a-stick (802.1Q subinterfaces) and hands out addresses via DHCP (pools, excluded ranges). The Cisco 2960 switch connects hosts on access ports and the router over a trunk.\n\nHardening: enable secret, local accounts, remote access over SSH v2 only and restricted by ACL, unused ports shut down and moved to a parking VLAN, native VLAN changed, DTP disabled, legal banner.\n\nValidated with show commands and positive and negative tests; the incidents encountered and how they were fixed are documented.",
+      },
+      platform: "Cisco Packet Tracer",
+      tools: ["VLAN", "802.1Q", "Router-on-a-Stick", "DHCP", "SSH v2", "ACL"],
+      cover_path: null,
+      done_on: "2026-12-16",
+    },
+  ],
   skills: [
     { name: { fr: "Frontend", en: "Frontend" }, skills: [
-      { name: "React.js", level: 2 }, { name: "Flutter", level: 2 }, { name: "Dart", level: 2 }, { name: "JavaScript", level: 2 },
+      { name: "React.js", level: 2 }, { name: "TypeScript", level: 2 }, { name: "Next.js", level: 1 }, { name: "Tailwind CSS", level: 2 }, { name: "Flutter", level: 2 }, { name: "Dart", level: 2 }, { name: "JavaScript", level: 2 },
       { name: "HTML5 · CSS3", level: 2 }, { name: "Intégration d'API REST", level: 2 },
     ] },
     { name: { fr: "Backend", en: "Backend" }, skills: [
-      { name: "Node.js", level: 1 }, { name: "Express.js", level: 1 }, { name: "API REST", level: 1 }, { name: "Tests unitaires & d'intégration", level: 1 },
+      { name: "Node.js", level: 1 }, { name: "Express.js", level: 1 }, { name: "API REST", level: 1 }, { name: "tRPC", level: 1 }, { name: "Tests unitaires & d'intégration", level: 1 },
     ] },
     { name: { fr: "Bases de données", en: "Databases" }, skills: [
-      { name: "SQL (MySQL, PostgreSQL)", level: 2 }, { name: "Supabase", level: 1 }, { name: "Modélisation", level: 2 },
+      { name: "SQL (MySQL, PostgreSQL)", level: 2 }, { name: "Supabase", level: 1 }, { name: "Drizzle ORM", level: 1 }, { name: "Modélisation", level: 2 },
+    ] },
+    { name: { fr: "Réseaux", en: "Networking" }, skills: [
+      { name: "VLAN & routage inter-VLAN", level: 2 }, { name: "DHCP", level: 2 }, { name: "SSH & ACL", level: 1 }, { name: "Cisco Packet Tracer", level: 2 },
     ] },
     { name: { fr: "Sécurité", en: "Security" }, skills: [
-      { name: "JWT & authentification", level: 1 }, { name: "Gestion des accès", level: 1 }, { name: "Sécurité des API", level: 1 },
+      { name: "JWT & authentification", level: 1 }, { name: "Gestion des accès", level: 1 }, { name: "Sécurité des API", level: 1 }, { name: "Durcissement réseau", level: 1 },
     ] },
     { name: { fr: "Outils", en: "Tools" }, skills: [
       { name: "Git & GitHub", level: 2 }, { name: "Postman", level: 2 }, { name: "Linux", level: 1 }, { name: "Android Studio", level: 1 }, { name: "VMware", level: 1 },
