@@ -21,7 +21,7 @@ export function Splash({ name, t }: { name: string; t: Strings }) {
 
   useEffect(() => {
     if (document.documentElement.dataset.splash) return;
-    const timer = window.setTimeout(finish, 3100);
+    const timer = window.setTimeout(finish, 1800);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape" || event.key === "Enter" || event.key === " ") finish();
     };

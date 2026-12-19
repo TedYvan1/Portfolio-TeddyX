@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,14 +12,19 @@ import { deleteRecord, saveRecord } from "../../../actions";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-async function load(params: PageProps<"/admin/[collection]/[id]">["params"]) {
-  const { collection: key, id } = await params;
+// Partagé par generateMetadata et la page : la fiche n'est lue qu'une fois par requête.
+const loadRecord = cache(async (key: string, id: string) => {
   const collection = findCollection(key);
   if (!collection || !UUID.test(id)) notFound();
   const admin = await requireAdmin();
   const { data } = await admin.supabase.from(collection.table).select("*").eq("id", id).maybeSingle();
   if (!data) notFound();
   return { admin, collection, id, row: data as Record<string, unknown> };
+});
+
+async function load(params: PageProps<"/admin/[collection]/[id]">["params"]) {
+  const { collection: key, id } = await params;
+  return loadRecord(key, id);
 }
 
 export async function generateMetadata({ params }: PageProps<"/admin/[collection]/[id]">): Promise<Metadata> {

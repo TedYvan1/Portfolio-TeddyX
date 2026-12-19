@@ -42,8 +42,9 @@ async function refreshAdminSession(request: NextRequest) {
       },
     },
   });
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user && !isLogin) {
+  // Rafraîchit le jeton s'il a expiré ; sinon le vérifie localement (pas d'aller-retour vers Auth à chaque clic).
+  const { data } = await supabase.auth.getClaims();
+  if (!data?.claims?.sub && !isLogin) {
     // On garde les cookies éventuellement mis à jour (session expirée effacée) sur la redirection.
     const redirect = toLogin();
     response.cookies.getAll().forEach(cookie => redirect.cookies.set(cookie));
